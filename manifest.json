@@ -1,0 +1,26 @@
+{
+  "name": "Soạn Thảo Văn Bản Hành Chính (TT 68/2023)",
+  "short_name": "Soạn Thảo VB",
+  "description": "Ứng dụng soạn thảo, căn chỉnh và kiểm tra thể thức văn bản hành chính theo Thông tư 68/2023/TT-BQP và Nghị định 30/2020/NĐ-CP. Hoạt động offline 100%.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b365d",
+  "theme_color": "#1b365d",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+HUONG DAN CAI ICON UNG DUNG RA MAN HINH CHINH (PWA OFFLINE 100%)
+================================================================
+
+1. DUA BO UNG DUNG LEN GITHUB PAGES (MIEN PHI, CO HTTPS):
+   - Giai nen tep soan_thao_vb_pwa.zip (gom 6 tep: index.html, manifest.json,
+     sw.js, icon-180.png, icon-192.png, icon-512.png).
+   - Tao 1 repository moi tren GitHub (vi du: soan-thao-vb).
+   - Tai toan bo 6 tep tren len thu muc goc cua repository.
+   - Vao Settings -> Pages -> Source: chon nhanh "main" / folder "/ (root)" -> Save.
+   - Doi khoang 1 phut de GitHub cap duong dan dang:
+     https://<ten-tai-khoan>.github.io/soan-thao-vb/
+
+2. CAI ICON RA MAN HINH CHINH:
+   - iPhone / iPad (Safari):
+     Mo duong dan tren bang Safari -> Nhan nut Chia se (Share) ->
+     Chon "Them vao Man hinh chinh" (Add to Home Screen) -> Them.
+   - Dien thoai Android (Chrome):
+     Mo duong dan tren bang Chrome -> Nhan nut "Cai app" tren thanh xanh
+     (hoac dau 3 cham goc tren phai -> "Cai dat ung dung").
+   - May tinh (Chrome / Edge):
+     Mo duong dan -> Nhan nut "Cai app" hoac bieu tuong cai dat o thanh dia chi.
+
+3. SU DUNG OFFLINE:
+   - Sau khi mo lan dau tien, Service Worker da tu dong luu toan bo ung dung
+     vao may. Cac lan sau mo tu icon tren man hinh van chay muot khi tat mang.
+   - Ban nhap duoc luu trong trinh duyet. Nho dinh ky nhan "Xuat JSON" de sao luu.
