@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="vi" style="--margin-top: 20mm; --margin-bottom: 20mm; --margin-left: 30mm; --margin-right: 15mm; --doc-size: 14pt; --qh-size: 13pt; --tn-size: 13pt; --org-size: 13pt; --doc-line-height: 1.35; --doc-para-space: 6pt; --doc-indent: 1.27cm;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soạn Thảo &amp; Chuẩn Hóa Văn Bản Hành Chính (TT 68/2023 &amp; NĐ 30/2020)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --ui-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --doc-font: 'Times New Roman', Times, serif;
+      --navy: #1b365d;
+      --navy-hover: #142a49;
+      --margin-top: 20mm;
+      --margin-bottom: 20mm;
+      --margin-left: 30mm;
+      --margin-right: 15mm;
+      --doc-size: 14pt;
+      --doc-line-height: 1.35;
+      --doc-para-space: 6pt;
+      --doc-indent: 1.27cm;
+      --qh-size: 13pt;
+      --tn-size: 13pt;
+      --org-size: 13pt;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--ui-font);
+      background-color: #eef1f5;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ui-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .ui-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .ui-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .ui-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Desk & A4 Paper */
+    .desk-area {
+      background-color: #dde3ec;
+      background-image: radial-gradient(#c6cfdc 1px, transparent 1px);
+      background-size: 18px 18px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px 16px;
+    }
+
+    .a4-zoom-wrapper {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      font-family: var(--doc-font);
+      font-size: var(--doc-size);
+      line-height: var(--doc-line-height);
+      padding: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), 0 1px 4px rgba(15, 23, 42, 0.08);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Optional Margin Guides */
+    .a4-sheet.show-guides::before {
+      content: '';
+      position: absolute;
+      top: var(--margin-top);
+      right: var(--margin-right);
+      bottom: var(--margin-bottom);
+      left: var(--margin-left);
+      border: 1px dashed rgba(37, 99, 235, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .a4-sheet.landscape {
+      width: 297mm;
+      min-height: 210mm;
+    }
+
+    .doc-header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10pt;
+      line-height: 1.15;
+    }
+    .doc-header-table td {
+      vertical-align: top;
+      text-align: center;
+      padding: 0 2pt;
+    }
+
+    .doc-rule {
+      display: block;
+      margin: 2pt auto 0 auto;
+      border-bottom: 1px solid #000000;
+      height: 0;
+    }
+
+    .doc-body-editor {
+      min-height: 120mm;
+      outline: none;
+      font-family: var(--doc-font);
+      font-size: var(--doc-size);
+      line-height: var(--doc-line-height);
+      color: #000;
+    }
+    .doc-body-editor p {
+      margin-top: 0;
+      margin-bottom: var(--doc-para-space);
+      text-align: justify;
+      text-indent: var(--doc-indent);
+    }
+    .doc-body-editor p.no-indent {
+      text-indent: 0;
+    }
+    .doc-body-editor p.doc-basis {
+      font-style: italic;
+      margin-bottom: 4pt;
+    }
+    .doc-body-editor p.doc-heading-center {
+      text-align: center;
+      font-weight: bold;
+      text-indent: 0;
+      margin-top: 8pt;
+      margin-bottom: 6pt;
+    }
+    .doc-body-editor ul,
+    .doc-body-editor ol {
+      margin: 0 0 var(--doc-para-space) 0;
+      padding-left: 1.5cm;
+      text-align: justify;
+    }
+    .doc-body-editor li {
+      margin-bottom: 3pt;
+    }
+    .doc-body-editor table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6pt 0 var(--doc-para-space) 0;
+      font-size: 12pt;
+    }
+    .doc-body-editor table th,
+    .doc-body-editor table td {
+      border: 1px solid #000;
+      padding: 4pt 6pt;
+      text-indent: 0;
+      vertical-align: top;
+    }
+    .doc-body-editor table th {
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .doc-footer-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .doc-footer-table td {
+      vertical-align: top;
+    }
+
+    .doc-contact-footer {
+      border-top: 1px solid #000;
+      padding-top: 4pt;
+      margin-top: 16pt;
+      font-size: 12pt;
+      line-height: 1.25;
+      text-align: left;
+      color: #000;
+    }
+
+    .badge-stamp {
+      display: inline-block;
+      border: 1.5px solid #b91c1c;
+      color: #b91c1c;
+      font-weight: bold;
+      font-size: 12pt;
+      padding: 1pt 8pt;
+      letter-spacing: 0.5pt;
+      margin-bottom: 4pt;
+    }
+    .badge-stamp.secret {
+      border-color: #b91c1c;
+      color: #b91c1c;
+    }
+    .badge-stamp.scope {
+      border-color: #000000;
+      color: #000000;
+      font-size: 13pt;
+      border-width: 1px;
+    }
+
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      white-space: nowrap;
+    }
+    .toolbar-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .toolbar-btn:active {
+      background: #cbd5e1;
+    }
+    .toolbar-btn.active {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .tab-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: #1e293b;
+    }
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .form-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      color: #0f172a;
+      background: #fff;
+      transition: border-color 0.12s, box-shadow 0.12s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast.success {
+      background: #14532d;
+    }
+    .toast.warn {
+      background: #92400e;
+    }
+
+    /* Mobile drawer toggle visibility */
+    @media (max-width: 1100px) {
+      .side-panel-right {
+        position: fixed;
+        top: 52px;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        box-shadow: -8px 0 25px rgba(15, 23, 42, 0.15);
+        transform: translateX(100%);
+        transition: transform 0.2s ease;
+      }
+      .side-panel-right.open {
+        transform: translateX(0);
+      }
+    }
+    @media (max-width: 820px) {
+      .side-panel-left {
+        position: fixed;
+        top: 52px;
+        left: 0;
+        bottom: 0;
+        z-index: 40;
+        width: 310px !important;
+        max-width: 90vw;
+        box-shadow: 8px 0 25px rgba(15, 23, 42, 0.15);
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .side-panel-left.open {
+        transform: translateX(0);
+      }
+    }
+
+    /* Exact Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #fff !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .desk-area {
+        background: #fff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .a4-zoom-wrapper {
+        transform: none !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+      }
+      .a4-sheet.show-guides::before {
+        display: none !important;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-\[52px\]{height:52px}.min-h-0{min-height:0px}.w-10{width:2.5rem}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-\[265px\]{width:265px}.w-\[285px\]{width:285px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#1b365d\]{--tw-border-opacity:1;border-color:rgb(27 54 93 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-emerald-200\/80{border-color:rgb(167 243 208 / 0.8)}.bg-\[\#1b365d\]{--tw-bg-opacity:1;background-color:rgb(27 54 93 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/90{background-color:rgb(16 185 129 / 0.9)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-900\/40{background-color:rgb(15 23 42 / 0.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-2{padding:0.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-\[10\.5px\]{font-size:10.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-\[\#1b365d\]{--tw-text-opacity:1;color:rgb(27 54 93 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[\#1b365d\]{accent-color:#1b365d}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#142a49\]:hover{--tw-bg-opacity:1;background-color:rgb(20 42 73 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-blue-50\/40:hover{background-color:rgb(239 246 255 / 0.4)}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}}@media (min-width: 768px){.md\:hidden{display:none}}@media (min-width: 1280px){.xl\:inline{display:inline}}</style></head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="no-print h-[52px] bg-[#1b365d] text-white px-3 flex items-center justify-between gap-2 shrink-0 shadow-sm z-50">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="btnToggleLeft" class="md:hidden p-1.5 rounded hover:bg-white/15" title="Mở bảng cấu hình">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <div class="w-7 h-7 rounded bg-white/15 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+      </div>
+      <div class="min-w-0">
+        <div class="text-sm font-semibold truncate leading-tight">Soạn Thảo Văn Bản Hành Chính</div>
+        <div class="text-[10.5px] text-blue-200 truncate leading-tight">Chuẩn TT 68/2023/TT-BQP &amp; NĐ 30/2020/NĐ-CP</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnSaveDraft" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-white/10 hover:bg-white/20 flex items-center gap-1.5 transition" title="Lưu bản nháp hiện tại">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v4h6V3M9 21v-6h6v6"></path></svg>
+        <span class="hidden sm:inline">Lưu nháp</span>
+      </button>
+      <button id="btnExportDoc" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-emerald-600 hover:bg-emerald-500 flex items-center gap-1.5 transition shadow-sm" title="Xuất file Word (.doc) chuẩn A4">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        <span>Xuất Word</span>
+      </button>
+      <button id="btnPrint" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-white text-[#1b365d] hover:bg-slate-100 flex items-center gap-1.5 transition shadow-sm" title="In hoặc Lưu PDF đúng chuẩn A4">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        <span class="hidden sm:inline">In / PDF</span>
+      </button>
+      <button id="btnToggleRight" class="px-2 py-1.5 rounded-md text-xs font-medium bg-white/10 hover:bg-white/20 flex items-center gap-1 transition" title="Mở kiểm tra thể thức &amp; bản nháp">
+        <span id="headerScoreBadge" class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10.5px] font-bold">100</span>
+        <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex flex-1 min-h-0 overflow-hidden relative">
+
+    <!-- LEFT PANEL: METADATA, FORMAT & TEMPLATES -->
+    <aside id="leftPanel" class="side-panel-left no-print w-[285px] bg-white border-r border-slate-200 flex flex-col shrink-0">
+      <div class="flex border-b border-slate-200 px-2 bg-slate-50/70 shrink-0">
+        <button class="tab-btn active flex-1" data-left-tab="meta">Thể thức</button>
+        <button class="tab-btn flex-1" data-left-tab="layout">Căn lề A4</button>
+        <button class="tab-btn flex-1" data-left-tab="templates">Mẫu nhanh</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto ui-scroll p-3.5 space-y-3">
+
+        <!-- TAB 1: METADATA -->
+        <div id="leftTab-meta" class="space-y-3">
+          <div>
+            <label class="form-label" for="docType">Loại văn bản</label>
+            <select id="docType" class="form-input font-medium">
+              <option value="cong_van">Công văn</option>
+              <option value="quyet_dinh">Quyết định</option>
+              <option value="to_trinh">Tờ trình</option>
+              <option value="thong_bao">Thông báo</option>
+              <option value="bien_ban">Biên bản</option>
+              <option value="bao_cao">Báo cáo</option>
+              <option value="ke_hoach">Kế hoạch</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="form-label" for="stampUrgency">Độ khẩn</label>
+              <select id="stampUrgency" class="form-input">
+                <option value="">Bình thường</option>
+                <option value="KHẨN">KHẨN</option>
+                <option value="THƯỢNG KHẨN">THƯỢNG KHẨN</option>
+                <option value="HỎA TỐC">HỎA TỐC</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="stampSecret">Độ mật</label>
+              <select id="stampSecret" class="form-input">
+                <option value="">Không mật</option>
+                <option value="MẬT">MẬT</option>
+                <option value="TỐI MẬT">TỐI MẬT</option>
+                <option value="TUYỆT MẬT">TUYỆT MẬT</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="stampScope">Chỉ dẫn phạm vi lưu hành (ô số 11)</label>
+            <select id="stampScope" class="form-input">
+              <option value="">Không ghi</option>
+              <option value="LƯU HÀNH NỘI BỘ">LƯU HÀNH NỘI BỘ</option>
+              <option value="XEM XONG TRẢ LẠI">XEM XONG TRẢ LẠI</option>
+            </select>
+          </div>
+
+          <div class="pt-1 border-t border-slate-100">
+            <label class="form-label" for="orgParent">Cơ quan chủ quản trực tiếp (tùy chọn)</label>
+            <input id="orgParent" type="text" class="form-input uppercase" placeholder="VD: BỘ QUỐC PHÒNG">
+          </div>
+          <div>
+            <label class="form-label" for="orgName">Cơ quan / Đơn vị ban hành</label>
+            <input id="orgName" type="text" class="form-input uppercase font-medium" placeholder="VD: CÔNG TY TNHH...">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="form-label" for="docNumber">Số văn bản</label>
+              <input id="docNumber" type="text" class="form-input" placeholder="05">
+            </div>
+            <div>
+              <label class="form-label" for="docCode">Ký hiệu</label>
+              <input id="docCode" type="text" class="form-input uppercase" placeholder="CV-HC">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="form-label" for="docPlace">Địa danh</label>
+              <input id="docPlace" type="text" class="form-input" placeholder="Thành phố Hồ Chí Minh">
+            </div>
+            <div>
+              <label class="form-label" for="docDate">Ngày ban hành</label>
+              <input id="docDate" type="date" class="form-input">
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="docSubject">Trích yếu nội dung</label>
+            <textarea id="docSubject" rows="2" class="form-input" placeholder="VD: triển khai kế hoạch chuyển đổi số quý I/2027"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Chữ ký &amp; Nơi nhận</div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="form-label" for="signerAuth">Quyền hạn</label>
+                <select id="signerAuth" class="form-input">
+                  <option value="">Trực tiếp</option>
+                  <option value="TM.">TM.</option>
+                  <option value="KT.">KT.</option>
+                  <option value="TL.">TL.</option>
+                  <option value="TUQ.">TUQ.</option>
+                  <option value="Q.">Q.</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="form-label" for="signerTitle">Chức vụ cấp trưởng / trực tiếp</label>
+                <input id="signerTitle" type="text" class="form-input uppercase" placeholder="GIÁM ĐỐC">
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="signerSubTitle">Chức vụ người ký thực tế (khi ký KT./TL.)</label>
+              <input id="signerSubTitle" type="text" class="form-input uppercase" placeholder="VD: PHÓ GIÁM ĐỐC">
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="form-label" for="signerRank">Cấp bậc</label>
+                <input id="signerRank" type="text" class="form-input" placeholder="Trung tá">
+              </div>
+              <div class="col-span-2">
+                <label class="form-label" for="signerName">Họ và tên người ký</label>
+                <input id="signerName" type="text" class="form-input font-medium" placeholder="Nguyễn Văn Ân">
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="docRecipients">Nơi nhận (mỗi dòng 1 nơi)</label>
+              <textarea id="docRecipients" rows="3" class="form-input text-xs" placeholder="- Như trên;
+- Ban Giám đốc (để b/c);
+- Lưu: VT, HC-TH."></textarea>
+            </div>
+            <div>
+              <label class="form-label" for="docDraftMeta">Ký hiệu người soạn &amp; số bản (ô số 12)</label>
+              <input id="docDraftMeta" type="text" class="form-input text-xs" placeholder="VD: NM(02). L10">
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Chân trang liên hệ (ô số 14 - TT 68)</span>
+              <input id="showContactFooter" type="checkbox" class="rounded text-[#1b365d]">
+            </div>
+            <input id="contactAddress" type="text" class="form-input text-xs" placeholder="Địa chỉ cơ quan...">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="contactPhone" type="text" class="form-input text-xs" placeholder="ĐT: 028...">
+              <input id="contactEmail" type="text" class="form-input text-xs" placeholder="Email: vanphong@...">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LAYOUT & MARGINS -->
+        <div id="leftTab-layout" class="hidden space-y-3">
+          <div>
+            <label class="form-label" for="standardPreset">Bộ tiêu chuẩn áp dụng</label>
+            <select id="standardPreset" class="form-input font-medium">
+              <option value="tt68">Thông tư 68/2023/TT-BQP (Bộ Quốc phòng)</option>
+              <option value="nd30">Nghị định 30/2020/NĐ-CP (Hành chính chung)</option>
+              <option value="custom">Tùy chỉnh</option>
+            </select>
+            <p id="standardNote" class="text-[11px] text-slate-500 mt-1 leading-snug">
+              TT 68/2023/TT-BQP: Khổ A4, lề mặt trước T/D 20–25, Tr 30–35, P 15–20 mm (mặt sau in 2 mặt: Tr 15–20, P 30–35 mm). Times New Roman Unicode; QH/TN/CQ cỡ 13pt, nội dung cỡ 14pt.
+            </p>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-600 uppercase">Định lề trang (mm)</span>
+              <button id="btnResetMargins" class="text-[11px] text-blue-700 hover:underline font-medium">Đặt chuẩn</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-600">Lề trên</span>
+                  <span id="valMarginTop" class="font-semibold text-slate-800">20 mm</span>
+                </div>
+                <input id="marginTop" type="range" min="10" max="40" value="20" class="w-full accent-[#1b365d]">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-600">Lề dưới</span>
+                  <span id="valMarginBottom" class="font-semibold text-slate-800">20 mm</span>
+                </div>
+                <input id="marginBottom" type="range" min="10" max="40" value="20" class="w-full accent-[#1b365d]">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-600">Lề trái</span>
+                  <span id="valMarginLeft" class="font-semibold text-slate-800">30 mm</span>
+                </div>
+                <input id="marginLeft" type="range" min="15" max="45" value="30" class="w-full accent-[#1b365d]">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-600">Lề phải</span>
+                  <span id="valMarginRight" class="font-semibold text-slate-800">15 mm</span>
+                </div>
+                <input id="marginRight" type="range" min="10" max="35" value="15" class="w-full accent-[#1b365d]">
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-700 pt-1 cursor-pointer">
+              <input id="toggleGuides" type="checkbox" class="rounded text-[#1b365d]">
+              <span>Hiện khung đường căn lề A4</span>
+            </label>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="text-[11px] font-bold text-slate-600 uppercase">Kiểu chữ &amp; Khoảng cách</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="form-label" for="docFontSize">Cỡ chữ nội dung</label>
+                <select id="docFontSize" class="form-input">
+                  <option value="14" selected="">14 pt (Chuẩn TT 68)</option>
+                  <option value="13">13 pt (Chuẩn NĐ 30)</option>
+                  <option value="12">12 pt (Gọn)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="headerFontSize">Cỡ chữ Quốc hiệu</label>
+                <select id="headerFontSize" class="form-input">
+                  <option value="13" selected="">13 pt (Chuẩn TT 68)</option>
+                  <option value="12">12 pt (Chuẩn NĐ 30)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="form-label" for="lineHeight">Giãn dòng</label>
+                <select id="lineHeight" class="form-input">
+                  <option value="1.15">1.15 (Đơn thoáng)</option>
+                  <option value="1.25">1.25 (Gọn đẹp)</option>
+                  <option value="1.35" selected="">1.35 (Chuẩn)</option>
+                  <option value="1.5">1.5 (Tối đa chuẩn)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="paraSpace">Cách đoạn (After)</label>
+                <select id="paraSpace" class="form-input">
+                  <option value="6">6 pt (Tối thiểu chuẩn)</option>
+                  <option value="8">8 pt</option>
+                  <option value="10">10 pt</option>
+                  <option value="12">12 pt</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="firstIndent">Lùi đầu dòng đoạn văn</label>
+              <select id="firstIndent" class="form-input">
+                <option value="1cm">1,0 cm (Chuẩn)</option>
+                <option value="1.27cm" selected="">1,27 cm (Chuẩn 0.5 inch)</option>
+                <option value="0cm">Không lùi đầu dòng</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-[11px] font-bold text-slate-600 uppercase">Chiều giấy &amp; Đánh số</div>
+            <div class="flex gap-2">
+              <button id="btnPortrait" class="flex-1 py-1.5 px-2 text-xs font-medium rounded border border-[#1b365d] bg-[#1b365d] text-white">Khổ dọc</button>
+              <button id="btnLandscape" class="flex-1 py-1.5 px-2 text-xs font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Khổ ngang</button>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input id="showPageNumNote" type="checkbox" checked="" class="rounded text-[#1b365d]">
+              <span>Hiện ghi chú số trang khi in (từ trang 2)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 3: TEMPLATES & SNIPPETS -->
+        <div id="leftTab-templates" class="hidden space-y-3">
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-2">Mẫu văn bản hành chính</div>
+            <div id="templateList" class="space-y-2"><button type="button" class="w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition"><div class="text-xs font-semibold text-slate-800">Công văn đề nghị / trao đổi</div><div class="text-[11px] text-slate-500 mt-0.5">Đầy đủ Kính gửi, nội dung ngắn gọn, câu kết chuẩn</div></button><button type="button" class="w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition"><div class="text-xs font-semibold text-slate-800">Quyết định phân công / ban hành</div><div class="text-[11px] text-slate-500 mt-0.5">Cấu trúc Căn cứ, QUYẾT ĐỊNH và các Điều 1, 2, 3</div></button><button type="button" class="w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition"><div class="text-xs font-semibold text-slate-800">Tờ trình phê duyệt chủ trương</div><div class="text-[11px] text-slate-500 mt-0.5">Trình bày lý do, phương án và kiến nghị phê duyệt</div></button><button type="button" class="w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition"><div class="text-xs font-semibold text-slate-800">Thông báo lịch họp / chỉ đạo</div><div class="text-[11px] text-slate-500 mt-0.5">Ngắn gọn, có bảng lịch trình rõ ràng</div></button><button type="button" class="w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition"><div class="text-xs font-semibold text-slate-800">Báo cáo tổng hợp định kỳ</div><div class="text-[11px] text-slate-500 mt-0.5">Đánh giá kết quả, tồn tại và phương hướng nhiệm vụ</div></button></div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-2">Chèn nhanh đoạn mẫu</div>
+            <div class="grid grid-cols-1 gap-1.5">
+              <button class="snippet-btn text-left text-xs px-2.5 py-2 rounded-md border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition" data-snippet="kinhgui">
+                <div class="font-semibold text-slate-800">Dòng "Kính gửi:"</div>
+                <div class="text-[11px] text-slate-500">Đúng vị trí chuẩn cho Công văn / Tờ trình</div>
+              </button>
+              <button class="snippet-btn text-left text-xs px-2.5 py-2 rounded-md border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition" data-snippet="cancu">
+                <div class="font-semibold text-slate-800">Cụm "Căn cứ..." (in nghiêng)</div>
+                <div class="text-[11px] text-slate-500">Tự động thêm dấu chấm phẩy &amp; dấu chấm cuối</div>
+              </button>
+              <button class="snippet-btn text-left text-xs px-2.5 py-2 rounded-md border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition" data-snippet="table">
+                <div class="font-semibold text-slate-800">Bảng thống kê chuẩn (4 cột)</div>
+                <div class="text-[11px] text-slate-500">STT, Nội dung, Đơn vị/Người thực hiện, Thời hạn</div>
+              </button>
+              <button class="snippet-btn text-left text-xs px-2.5 py-2 rounded-md border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition" data-snippet="trantrong">
+                <div class="font-semibold text-slate-800">Câu kết thúc chuẩn</div>
+                <div class="text-[11px] text-slate-500">"Trân trọng kính trình / thông báo..."</div>
+              </button>
+              <button class="snippet-btn text-left text-xs px-2.5 py-2 rounded-md border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition" data-snippet="dieukhoan">
+                <div class="font-semibold text-slate-800">Khối Điều 1, Điều 2, Điều 3</div>
+                <div class="text-[11px] text-slate-500">Dùng cho Quyết định, Quy chế nội bộ</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER: TOOLBAR + LIVE A4 PAPER -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-0">
+
+      <!-- Formatting Toolbar -->
+      <div class="no-print bg-white border-b border-slate-200 px-2 py-1 flex items-center flex-wrap gap-1 shrink-0">
+        <button class="toolbar-btn" data-cmd="undo" title="Hoàn tác (Ctrl+Z)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+        </button>
+        <button class="toolbar-btn" data-cmd="redo" title="Làm lại (Ctrl+Y)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a8 8 0 00-8 8v2m18-10l-6 6m6-6l-6-6"></path></svg>
+        </button>
+
+        <div class="w-px h-5 bg-slate-200 mx-1"></div>
+
+        <button class="toolbar-btn font-serif font-bold text-sm" data-cmd="bold" title="In đậm (Ctrl+B)">B</button>
+        <button class="toolbar-btn font-serif italic text-sm" data-cmd="italic" title="In nghiêng (Ctrl+I)">I</button>
+        <button class="toolbar-btn font-serif underline text-sm" data-cmd="underline" title="Gạch chân (Ctrl+U)">U</button>
+
+        <div class="w-px h-5 bg-slate-200 mx-1"></div>
+
+        <button class="toolbar-btn" data-cmd="justifyLeft" title="Căn trái">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 10h10M4 14h16M4 18h10"></path></svg>
+        </button>
+        <button class="toolbar-btn" data-cmd="justifyCenter" title="Căn giữa">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M7 10h10M4 14h16M7 18h10"></path></svg>
+        </button>
+        <button class="toolbar-btn" data-cmd="justifyFull" title="Căn đều 2 lề (Chuẩn hành chính)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+        </button>
+
+        <div class="w-px h-5 bg-slate-200 mx-1"></div>
+
+        <button class="toolbar-btn" data-cmd="insertUnorderedList" title="Danh sách gạch đầu dòng">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+        </button>
+        <button class="toolbar-btn" data-cmd="insertOrderedList" title="Danh sách đánh số">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M4 16h2l-2 2h2"></path></svg>
+        </button>
+        <button class="toolbar-btn" id="btnInsertTable" title="Chèn bảng biểu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 5h18M9 3v18m6-18v18"></path></svg>
+        </button>
+
+        <div class="w-px h-5 bg-slate-200 mx-1"></div>
+
+        <button id="btnAutoNormalize" class="toolbar-btn bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100 gap-1 px-2.5" title="Dọn khoảng trắng thừa, chuẩn hóa dấu câu, phông Times New Roman và căn đều 2 lề">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          <span>Chuẩn hóa</span>
+        </button>
+        <button id="btnToggleCase" class="toolbar-btn gap-1 px-2" title="Chuyển IN HOA / chữ thường đoạn đang chọn">
+          <span class="font-semibold text-[11px]">Aa</span>
+        </button>
+        <button id="btnCopyPlain" class="toolbar-btn gap-1 px-2" title="Sao chép văn bản">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span class="hidden xl:inline">Sao chép</span>
+        </button>
+
+        <div class="flex-1"></div>
+
+        <div class="flex items-center gap-1 text-xs text-slate-600 shrink-0">
+          <button id="btnZoomOut" class="toolbar-btn" title="Thu nhỏ">−</button>
+          <span id="zoomLabel" class="w-10 text-center font-medium">88%</span>
+          <button id="btnZoomIn" class="toolbar-btn" title="Phóng to">+</button>
+          <button id="btnZoomFit" class="toolbar-btn text-[11px] px-1.5" title="Vừa khung nhìn">Vừa</button>
+        </div>
+      </div>
+
+      <!-- A4 Desk Area -->
+      <div id="deskArea" class="desk-area ui-scroll flex-1">
+        <div id="a4ZoomWrapper" class="a4-zoom-wrapper" style="transform: scale(0.877078);">
+          <article id="a4Sheet" class="a4-sheet">
+            <div>
+              <!-- TOP HEADER: Row-Aligned 2-Column Borderless Standard Table (TT 68/2023/TT-BQP) -->
+              <div id="previewStamps" style="margin-bottom: 4pt; text-align: left; display: none;"></div>
+              <table class="doc-header-table" style="table-layout: fixed;">
+                <tbody><tr>
+                  <td style="width: 40%; padding: 0 4pt 1pt 0; vertical-align: bottom;">
+                    <div id="previewOrgParent" style="font-size: var(--org-size); text-transform: uppercase; line-height: 1.15; display: block;">VĂN PHÒNG ĐIỀU HÀNH</div>
+                  </td>
+                  <td style="width: 60%; padding: 0 0 1pt 4pt; vertical-align: bottom;">
+                    <div style="font-size: var(--qh-size); font-weight: bold; text-transform: uppercase; line-height: 1.15; white-space: nowrap;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="width: 40%; padding: 0 4pt 0 0; vertical-align: top;">
+                    <div id="previewOrgName" style="font-size: var(--org-size); font-weight: bold; text-transform: uppercase; line-height: 1.15;">PHÒNG HÀNH CHÍNH - TỔNG HỢP</div>
+                  </td>
+                  <td style="width: 60%; padding: 0 0 0 4pt; vertical-align: top;">
+                    <div style="font-size: var(--tn-size); font-weight: bold; line-height: 1.15; white-space: nowrap;">
+                      <span style="display: inline-block; border-bottom: 1px solid #000; padding-bottom: 1.5pt;">Độc lập - Tự do - Hạnh phúc</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="width: 40%; padding: 0 4pt 0 0; vertical-align: top;">
+                    <span class="doc-rule" style="width: 42%; margin: 1pt auto 0 auto;"></span>
+                  </td>
+                  <td style="width: 60%; padding: 0 0 0 4pt; vertical-align: top;"></td>
+                </tr>
+                <tr>
+                  <td style="width: 40%; padding: 6pt 4pt 0 0; vertical-align: baseline;">
+                    <div id="previewDocNum" style="font-size: 13pt; line-height: 1.2;">Số: 05/CV-HC</div>
+                  </td>
+                  <td style="width: 60%; padding: 6pt 0 0 4pt; vertical-align: baseline;">
+                    <div id="previewDatePlace" style="font-size: 13pt; font-style: italic; line-height: 1.2; white-space: nowrap;">Thành phố Hồ Chí Minh, ngày 23 tháng 12 năm 2026</div>
+                  </td>
+                </tr>
+                <tr id="previewDispatchRow" style="display: table-row;">
+                  <td style="width: 40%; padding: 6pt 4pt 0 0; vertical-align: top;">
+                    <div id="previewDispatchSubject" style="font-size: 12pt; line-height: 1.25; display: block;">V/v triển khai rà soát và chuẩn hóa hồ sơ hành chính</div>
+                  </td>
+                  <td style="width: 60%; padding: 0;"></td>
+                </tr>
+              </tbody></table>
+
+              <!-- TITLE BLOCK (For non-Công văn documents) -->
+              <div id="previewTitleBlock" style="text-align: center; margin: 14pt 0 12pt 0; display: none;">
+                <div id="previewDocTypeTitle" style="font-size: 14pt; font-weight: bold; text-transform: uppercase;"></div>
+                <div id="previewDocSubjectTitle" style="font-size: 14pt; font-weight: bold; margin-top: 3pt; line-height: 1.3;"></div>
+                <span class="doc-rule" style="width: 33%;"></span>
+              </div>
+
+              <!-- EDITABLE BODY -->
+              <div id="docBody" class="doc-body-editor" contenteditable="true" spellcheck="false"><p class="no-indent" style="text-align:center; margin-top:8pt; margin-bottom:10pt;">Kính gửi: Các bộ phận, phòng ban trực thuộc.</p>
+<p>Thực hiện kế hoạch chuyển đổi số và nâng cao chất lượng công tác văn thư, lưu trữ năm 2026 - 2027, Phòng Hành chính - Tổng hợp kính đề nghị các bộ phận phối hợp triển khai các nội dung sau:</p>
+<p>1. Rà soát toàn bộ biểu mẫu, công văn, tờ trình đang sử dụng và đối chiếu với thể thức quy định tại Thông tư 68/2023/TT-BQP và Nghị định 30/2020/NĐ-CP.</p>
+<p>2. Tổng hợp danh mục văn bản đi, văn bản đến phát sinh trong tháng và cập nhật đầy đủ lên hệ thống theo dõi chung trước ngày 25 hằng tháng.</p>
+<p>3. Phân công đầu mối phụ trách hồ sơ tại từng bộ phận để đảm bảo thông tin thông suốt, tránh sót việc và chậm tiến độ.</p>
+<p>Đề nghị các bộ phận nghiêm túc phối hợp thực hiện. Trong quá trình triển khai, nếu có vướng mắc đề nghị báo cáo về Phòng Hành chính - Tổng hợp để tổng hợp trình Giám đốc xem xét, giải quyết./.</p></div>
+
+              <!-- FOOTER: NƠI NHẬN & CHỮ KÝ -->
+              <table class="doc-footer-table">
+                <tbody><tr>
+                  <td style="width: 50%; padding-right: 10pt; font-size: 11pt; line-height: 1.35;">
+                    <div style="font-size: 12pt; font-weight: bold; font-style: italic; margin-bottom: 2pt;">Nơi nhận:</div>
+                    <div id="previewRecipients"><div>- Như trên;</div><div>- Các phòng ban liên quan (để t/h);</div><div>- Lưu: VT, HC-TH.</div></div>
+                    <div id="previewDraftMeta" style="font-size: 11pt; margin-top: 4pt; display: none;"></div>
+                  </td>
+                  <td style="width: 50%; text-align: center; padding-left: 10pt; line-height: 1.25;">
+                    <div id="previewSignerAuth" style="font-size: 14pt; font-weight: bold; text-transform: uppercase; display: block;">chỉ huy đơn vị</div>
+                    <div id="previewSignerTitle" style="font-size: 14pt; font-weight: bold; text-transform: uppercase; display: none;"></div>
+                    <div style="height: 24mm;"></div>
+                    <div id="previewSignerName" style="font-size: 14pt; font-weight: bold;">Thiếu tá Nguyễn Văn Ân</div>
+                  </td>
+                </tr>
+              </tbody></table>
+            </div>
+
+            <!-- OPTIONAL CONTACT FOOTER (Ô số 13) -->
+            <div id="previewContactFooter" class="doc-contact-footer" style="display: none;"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <div class="no-print h-7 bg-white border-t border-slate-200 px-3 flex items-center justify-between text-[11px] text-slate-600 shrink-0">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <span id="statusStats" class="font-medium text-slate-700 whitespace-nowrap">180 từ • 843 ký tự</span>
+          <span id="statusPages" class="hidden sm:inline whitespace-nowrap">Ước tính: 1 trang A4</span>
+          <span id="statusAutosave" class="text-slate-400 truncate">Chưa lưu thủ công</span>
+        </div>
+        <div class="flex items-center gap-2 whitespace-nowrap">
+          <span id="statusMargins">Lề: T20 D20 Tr30 P15 mm</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: COMPLIANCE CHECK & DRAFTS -->
+    <aside id="rightPanel" class="side-panel-right no-print w-[265px] bg-white border-l border-slate-200 flex flex-col shrink-0">
+      <div class="flex border-b border-slate-200 px-2 bg-slate-50/70 shrink-0">
+        <button class="tab-btn active flex-1" data-right-tab="check">Kiểm tra thể thức</button>
+        <button class="tab-btn flex-1" data-right-tab="drafts">Bản nháp (<span id="draftCount">0</span>)</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto ui-scroll p-3 space-y-3">
+        <!-- TAB CHECK -->
+        <div id="rightTab-check" class="space-y-3">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-3">
+            <div id="scoreCircle" class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-500 flex items-center justify-center text-base font-bold shrink-0">100</div>
+            <div class="min-w-0">
+              <div id="scoreStatusText" class="text-xs font-bold text-slate-800">Đạt chuẩn thể thức</div>
+              <div id="scoreSubText" class="text-[11px] text-slate-500 mt-0.5">0 lỗi • 0 cảnh báo</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Danh mục rà soát</span>
+            <button id="btnRecheck" class="text-[11px] text-blue-700 font-medium hover:underline">Kiểm tra lại</button>
+          </div>
+          <div id="complianceList" class="space-y-1.5"><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Căn lề A4 chuẩn</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Đạt (T20, D20, Tr30, P15 mm)</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Cỡ chữ chuẩn TT 68 (14pt / 13pt)</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Nội dung 14pt, Quốc hiệu 13pt</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Giãn dòng chuẩn (1.0 – 1.5)</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Đang dùng 1.35</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Tên cơ quan ban hành</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">PHÒNG HÀNH CHÍNH - TỔNG HỢP</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Số, ký hiệu văn bản</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Số: 05/CV-HC</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Địa danh &amp; ngày ban hành</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Thành phố Hồ Chí Minh, ngày 23 tháng 12 năm 2026</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Trích yếu nội dung</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Đã có trích yếu ngắn gọn</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Chức vụ &amp; người ký</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">chỉ huy đơn vị – Nguyễn Văn Ân</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Nơi nhận</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Đã có danh sách nơi nhận</div></div></button><button type="button" class="w-full text-left p-2 rounded-lg border transition flex items-start gap-2 border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50"><span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span><div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">Nội dung &amp; kết thúc văn bản (./.)</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">Không có emoji, kết thúc đúng chuẩn (./.)</div></div></button></div>
+        </div>
+
+        <!-- TAB DRAFTS -->
+        <div id="rightTab-drafts" class="hidden space-y-3">
+          <div class="flex gap-1.5">
+            <button id="btnNewDoc" class="flex-1 py-1.5 px-2 rounded-md text-xs font-semibold bg-[#1b365d] text-white hover:bg-[#142a49] transition">+ Tạo mới</button>
+            <button id="btnExportJson" class="py-1.5 px-2 rounded-md text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50" title="Xuất sao lưu JSON">Xuất JSON</button>
+            <button id="btnImportJson" class="py-1.5 px-2 rounded-md text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50" title="Nhập sao lưu JSON">Nhập</button>
+            <input id="importJsonFile" type="file" accept=".json" class="hidden">
+          </div>
+          <div id="draftsList" class="space-y-2"><div class="text-xs text-slate-500 text-center py-6 border border-dashed border-slate-200 rounded-lg">Chưa có bản nháp nào được lưu. Nhấn <strong>Lưu nháp</strong> ở thanh trên để lưu.</div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SIMPLE IN-PAGE MODAL -->
+  <div id="confirmModal" class="no-print fixed inset-0 bg-slate-900/40 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-sm w-full p-4 space-y-3 border border-slate-200">
+      <div id="modalTitle" class="text-sm font-bold text-slate-900">Xác nhận</div>
+      <div id="modalDesc" class="text-xs text-slate-600 leading-relaxed"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="modalCancel" class="px-3 py-1.5 rounded-md text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button id="modalOk" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#1b365d] text-white hover:bg-[#142a49]">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'an_admin_doc_studio_v1';
+      const CURRENT_DRAFT_KEY = 'an_admin_doc_current_v1';
+
+      const DOC_TYPES = {
+        cong_van: { label: 'Công văn', hasTitleBlock: false, defaultCode: 'CV-HC' },
+        quyet_dinh: { label: 'QUYẾT ĐỊNH', hasTitleBlock: true, defaultCode: 'QĐ-GĐ' },
+        to_trinh: { label: 'TỜ TRÌNH', hasTitleBlock: true, defaultCode: 'TTr-HC' },
+        thong_bao: { label: 'THÔNG BÁO', hasTitleBlock: true, defaultCode: 'TB-VP' },
+        bien_ban: { label: 'BIÊN BẢN', hasTitleBlock: true, defaultCode: 'BB-HC' },
+        bao_cao: { label: 'BÁO CÁO', hasTitleBlock: true, defaultCode: 'BC-TH' },
+        ke_hoach: { label: 'KẾ HOẠCH', hasTitleBlock: true, defaultCode: 'KH-HC' }
+      };
+
+      const TEMPLATES = [
+        {
+          id: 'tpl_cong_van',
+          name: 'Công văn đề nghị / trao đổi',
+          desc: 'Đầy đủ Kính gửi, nội dung ngắn gọn, câu kết chuẩn',
+          data: {
+            docType: 'cong_van',
+            orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
+            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            docNumber: '05',
+            docCode: 'CV-HC',
+            docPlace: 'Thành phố Hồ Chí Minh',
+            docSubject: 'triển khai rà soát và chuẩn hóa hồ sơ hành chính',
+            signerAuth: '',
+            signerTitle: 'GIÁM ĐỐC',
+            signerName: 'Nguyễn Văn Ân',
+            recipients: '- Như trên;\n- Các phòng ban liên quan (để t/h);\n- Lưu: VT, HC-TH.',
+            body: `<p class="no-indent" style="text-align:center; margin-top:8pt; margin-bottom:10pt;">Kính gửi: Các bộ phận, phòng ban trực thuộc.</p>
+<p>Thực hiện kế hoạch chuyển đổi số và nâng cao chất lượng công tác văn thư, lưu trữ năm 2026 - 2027, Phòng Hành chính - Tổng hợp kính đề nghị các bộ phận phối hợp triển khai các nội dung sau:</p>
+<p>1. Rà soát toàn bộ biểu mẫu, công văn, tờ trình đang sử dụng và đối chiếu với thể thức quy định tại Thông tư 68/2023/TT-BQP và Nghị định 30/2020/NĐ-CP.</p>
+<p>2. Tổng hợp danh mục văn bản đi, văn bản đến phát sinh trong tháng và cập nhật đầy đủ lên hệ thống theo dõi chung trước ngày 25 hằng tháng.</p>
+<p>3. Phân công đầu mối phụ trách hồ sơ tại từng bộ phận để đảm bảo thông tin thông suốt, tránh sót việc và chậm tiến độ.</p>
+<p>Đề nghị các bộ phận nghiêm túc phối hợp thực hiện. Trong quá trình triển khai, nếu có vướng mắc đề nghị báo cáo về Phòng Hành chính - Tổng hợp để tổng hợp trình Giám đốc xem xét, giải quyết./.</p>`
+          }
+        },
+        {
+          id: 'tpl_quyet_dinh',
+          name: 'Quyết định phân công / ban hành',
+          desc: 'Cấu trúc Căn cứ, QUYẾT ĐỊNH và các Điều 1, 2, 3',
+          data: {
+            docType: 'quyet_dinh',
+            orgParent: '',
+            orgName: 'CÔNG TY ĐIỀU HÀNH DOANH NGHIỆP',
+            docNumber: '12',
+            docCode: 'QĐ-GĐ',
+            docPlace: 'Thành phố Hồ Chí Minh',
+            docSubject: 'Về việc phân công nhiệm vụ và quy chế xử lý văn bản nội bộ',
+            signerAuth: '',
+            signerTitle: 'GIÁM ĐỐC',
+            signerName: 'Nguyễn Văn Ân',
+            recipients: '- Như Điều 3;\n- Phòng Nhân sự, Phòng Tài chính - Kế toán;\n- Lưu: VT, HC-TH.',
+            body: `<p class="doc-basis">Căn cứ chức năng, nhiệm vụ và quyền hạn của Giám đốc điều hành;</p>
+<p class="doc-basis">Căn cứ Thông tư số 68/2023/TT-BQP ngày 25 tháng 9 năm 2023 của Bộ trưởng Bộ Quốc phòng về công tác văn thư;</p>
+<p class="doc-basis">Theo đề nghị của Phụ trách Phòng Hành chính - Tổng hợp.</p>
+<p class="doc-heading-center">QUYẾT ĐỊNH:</p>
+<p><strong>Điều 1.</strong> Ban hành quy định thống nhất về soạn thảo, kiểm tra thể thức, trình ký và lưu trữ văn bản hành chính nội bộ trên nền tảng số.</p>
+<p><strong>Điều 2.</strong> Giao Phòng Hành chính - Tổng hợp chịu trách nhiệm hướng dẫn, kiểm tra thể thức tất cả văn bản trước khi trình Giám đốc ký ban hành; đồng thời theo dõi tiến độ xử lý văn bản đi, đến.</p>
+<p><strong>Điều 3.</strong> Quyết định này có hiệu lực kể từ ngày ký. Trưởng các bộ phận và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.</p>`
+          }
+        },
+        {
+          id: 'tpl_to_trinh',
+          name: 'Tờ trình phê duyệt chủ trương',
+          desc: 'Trình bày lý do, phương án và kiến nghị phê duyệt',
+          data: {
+            docType: 'to_trinh',
+            orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
+            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            docNumber: '08',
+            docCode: 'TTr-HC',
+            docPlace: 'Thành phố Hồ Chí Minh',
+            docSubject: 'Về việc phê duyệt công cụ chuẩn hóa văn bản hành chính',
+            signerAuth: 'KT.',
+            signerTitle: 'TRƯỞNG PHÒNG HÀNH CHÍNH',
+            signerSubTitle: 'PHÓ TRƯỞNG PHÒNG',
+            signerName: 'Trần Ngọc Mai',
+            recipients: '- Như trên;\n- Lưu: VT, HC-TH.',
+            body: `<p class="no-indent" style="text-align:center; margin-bottom:10pt;">Kính gửi: Giám đốc.</p>
+<p>Thực hiện chỉ đạo của Giám đốc về việc đẩy nhanh tốc độ soạn thảo và chuẩn hóa thể thức văn bản hành chính, Phòng Hành chính - Tổng hợp kính trình Giám đốc xem xét, phê duyệt các nội dung sau:</p>
+<p><strong>1. Sự cần thiết:</strong> Hiện nay việc căn chỉnh lề trang, phông chữ, tiêu ngữ và bảng biểu trên nhiều tệp rời rạc mất nhiều thời gian và dễ phát sinh sai sót thể thức.</p>
+<p><strong>2. Nội dung đề xuất:</strong> Áp dụng thống nhất trình soạn thảo chuẩn A4 tích hợp kiểm tra thể thức tự động theo Thông tư 68/2023/TT-BQP và xuất tệp Word (.doc) trực tiếp để trình ký.</p>
+<p><strong>3. Kiến nghị:</strong> Kính đề nghị Giám đốc xem xét, phê duyệt chủ trương để triển khai áp dụng thử nghiệm từ tháng 01 năm 2027.</p>
+<p>Kính trình Giám đốc xem xét, quyết định./.</p>`
+          }
+        },
+        {
+          id: 'tpl_thong_bao',
+          name: 'Thông báo lịch họp / chỉ đạo',
+          desc: 'Ngắn gọn, có bảng lịch trình rõ ràng',
+          data: {
+            docType: 'thong_bao',
+            orgParent: '',
+            orgName: 'VĂN PHÒNG ĐIỀU HÀNH',
+            docNumber: '04',
+            docCode: 'TB-VP',
+            docPlace: 'Thành phố Hồ Chí Minh',
+            docSubject: 'Về việc tổ chức họp giao ban điều hành tuần',
+            signerAuth: 'TL.',
+            signerTitle: 'GIÁM ĐỐC',
+            signerSubTitle: 'CHÁNH VĂN PHÒNG',
+            signerName: 'Trần Ngọc Mai',
+            recipients: '- Giám đốc (để b/c);\n- Các bộ phận liên quan;\n- Lưu: VT, VP.',
+            body: `<p>Thực hiện chương trình công tác tháng 12 năm 2026, Văn phòng thông báo lịch họp giao ban điều hành tuần như sau:</p>
+<p><strong>1. Thời gian:</strong> 08 giờ 30 phút, thứ Hai, ngày 28 tháng 12 năm 2026.</p>
+<p><strong>2. Địa điểm:</strong> Phòng họp điều hành (hoặc họp trực tuyến theo đường dẫn gửi kèm).</p>
+<p><strong>3. Thành phần và nội dung chuẩn bị:</strong></p>
+<table>
+  <thead>
+    <tr><th style="width:10%;">TT</th><th style="width:40%;">Nội dung báo cáo</th><th style="width:28%;">Bộ phận phụ trách</th><th style="width:22%;">Hạn gửi tài liệu</th></tr>
+  </thead>
+  <tbody>
+    <tr><td style="text-align:center;">1</td><td>Tiến độ công việc và các đầu việc tồn đọng</td><td>Phòng Điều hành</td><td style="text-align:center;">26/12/2026</td></tr>
+    <tr><td style="text-align:center;">2</td><td>Báo cáo xuất nhập tồn vật tư, kho tổng</td><td>Phòng Vật chất - Kho</td><td style="text-align:center;">26/12/2026</td></tr>
+    <tr><td style="text-align:center;">3</td><td>Tổng hợp thu chi và dự toán tuần tới</td><td>Phòng Tài chính</td><td style="text-align:center;">26/12/2026</td></tr>
+  </tbody>
+</table>
+<p>Đề nghị các bộ phận gửi tài liệu đúng hạn để Văn phòng tổng hợp trình Giám đốc trước cuộc họp./.</p>`
+          }
+        },
+        {
+          id: 'tpl_bao_cao',
+          name: 'Báo cáo tổng hợp định kỳ',
+          desc: 'Đánh giá kết quả, tồn tại và phương hướng nhiệm vụ',
+          data: {
+            docType: 'bao_cao',
+            orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
+            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            docNumber: '15',
+            docCode: 'BC-TH',
+            docPlace: 'Thành phố Hồ Chí Minh',
+            docSubject: 'Kết quả công tác hành chính, văn thư tháng 12 năm 2026',
+            signerAuth: '',
+            signerTitle: 'PHỤ TRÁCH PHÒNG',
+            signerName: 'Trần Ngọc Mai',
+            recipients: '- Giám đốc (để b/c);\n- Lưu: VT, HC-TH.',
+            body: `<p>Phòng Hành chính - Tổng hợp kính báo cáo Giám đốc kết quả thực hiện nhiệm vụ tháng 12 năm 2026 và kế hoạch tháng 01 năm 2027 như sau:</p>
+<p><strong>I. KẾT QUẢ THỰC HIỆN</strong></p>
+<p>1. Công tác văn thư: Đã tiếp nhận, phân loại và theo dõi xử lý đầy đủ văn bản đi, văn bản đến đúng thời hạn quy định.</p>
+<p>2. Công tác tổng hợp: Hoàn thành báo cáo định kỳ tuần, tháng phục vụ chỉ đạo điều hành của Giám đốc.</p>
+<p><strong>II. TỒN TẠI, HẠN CHẾ</strong></p>
+<p>Một số báo cáo gửi từ các bộ phận còn chưa thống nhất biểu mẫu trình bày và thiếu số liệu đối chiếu kịp thời.</p>
+<p><strong>III. PHƯƠNG HƯỚNG THÁNG 01 NĂM 2027</strong></p>
+<p>Tiếp tục chuẩn hóa toàn bộ quy trình soạn thảo, kiểm duyệt văn bản và lưu trữ hồ sơ điện tử theo đúng quy định.</p>
+<p>Trân trọng báo cáo Giám đốc./.</p>`
+          }
+        }
+      ];
+
+      // State
+      let currentZoom = 0.85;
+      let isLandscape = false;
+      let currentDraftId = null;
+      let pendingModalAction = null;
+
+      // Helpers
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg, type = 'default') {
+        const container = $('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type === 'success' ? 'success' : type === 'warn' ? 'warn' : '');
+        el.textContent = msg;
+        container.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => {
+          el.classList.remove('show');
+          setTimeout(() => el.remove(), 220);
+        }, 2600);
+      }
+
+      function openConfirm(title, desc, onOk) {
+        $('modalTitle').textContent = title;
+        $('modalDesc').textContent = desc;
+        pendingModalAction = onOk;
+        $('confirmModal').classList.remove('hidden');
+        $('confirmModal').classList.add('flex');
+      }
+
+      function closeConfirm() {
+        $('confirmModal').classList.add('hidden');
+        $('confirmModal').classList.remove('flex');
+        pendingModalAction = null;
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatVietnameseDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'ngày ... tháng ... năm ......';
+        const [y, m, d] = isoDate.split('-');
+        const dayNum = parseInt(d, 10);
+        const monthNum = parseInt(m, 10);
+        const dayStr = dayNum < 10 ? '0' + dayNum : String(dayNum);
+        const monthStr = (monthNum === 1 || monthNum === 2) ? '0' + monthNum : String(monthNum);
+        return `ngày ${dayStr} tháng ${monthStr} năm ${y}`;
+      }
+
+      function padDocNumber(numStr) {
+        const trimmed = (numStr || '').trim();
+        if (!trimmed) return '...';
+        if (/^\d+$/.test(trimmed)) {
+          const n = parseInt(trimmed, 10);
+          return n < 10 && !trimmed.startsWith('0') ? '0' + n : trimmed;
+        }
+        return trimmed;
+      }
+
+      function safeReadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Apply CSS Variables for A4 Layout
+      function applyLayoutStyles() {
+        const root = document.documentElement;
+        const mT = parseInt($('marginTop').value, 10) || 20;
+        const mB = parseInt($('marginBottom').value, 10) || 20;
+        const mL = parseInt($('marginLeft').value, 10) || 30;
+        const mR = parseInt($('marginRight').value, 10) || 15;
+        const fSize = $('docFontSize').value || '13';
+        const preset = $('standardPreset').value;
+        const qhSize = $('headerFontSize').value || '13';
+        const tnSize = preset === 'tt68' ? qhSize : String(Math.min(14, parseInt(qhSize, 10) + 1));
+        const lH = $('lineHeight').value || '1.35';
+        const pS = $('paraSpace').value || '6';
+        const ind = $('firstIndent').value || '1.27cm';
+
+        root.style.setProperty('--margin-top', mT + 'mm');
+        root.style.setProperty('--margin-bottom', mB + 'mm');
+        root.style.setProperty('--margin-left', mL + 'mm');
+        root.style.setProperty('--margin-right', mR + 'mm');
+        root.style.setProperty('--doc-size', fSize + 'pt');
+        root.style.setProperty('--qh-size', qhSize + 'pt');
+        root.style.setProperty('--tn-size', tnSize + 'pt');
+        root.style.setProperty('--org-size', qhSize + 'pt');
+        root.style.setProperty('--doc-line-height', lH);
+        root.style.setProperty('--doc-para-space', pS + 'pt');
+        root.style.setProperty('--doc-indent', ind);
+
+        $('valMarginTop').textContent = mT + ' mm';
+        $('valMarginBottom').textContent = mB + ' mm';
+        $('valMarginLeft').textContent = mL + ' mm';
+        $('valMarginRight').textContent = mR + ' mm';
+        $('statusMargins').textContent = `Lề: T${mT} D${mB} Tr${mL} P${mR} mm`;
+
+        if ($('toggleGuides').checked) {
+          $('a4Sheet').classList.add('show-guides');
+        } else {
+          $('a4Sheet').classList.remove('show-guides');
+        }
+
+        if (isLandscape) {
+          $('a4Sheet').classList.add('landscape');
+        } else {
+          $('a4Sheet').classList.remove('landscape');
+        }
+
+        runComplianceCheck();
+      }
+
+      // Render Live A4 Header/Footer from Inputs
+      function renderDocumentMeta() {
+        const typeKey = $('docType').value;
+        const typeInfo = DOC_TYPES[typeKey] || DOC_TYPES.cong_van;
+
+        // Stamps
+        const urgency = $('stampUrgency').value;
+        const secret = $('stampSecret').value;
+        const scope = $('stampScope').value;
+        let stampsHtml = '';
+        if (secret) stampsHtml += `<span class="badge-stamp secret" style="margin-right:4pt;">${escapeHtml(secret)}</span>`;
+        if (urgency) stampsHtml += `<span class="badge-stamp" style="margin-right:4pt;">${escapeHtml(urgency)}</span>`;
+        if (scope) stampsHtml += `<span class="badge-stamp scope">${escapeHtml(scope)}</span>`;
+        $('previewStamps').innerHTML = stampsHtml;
+        $('previewStamps').style.display = stampsHtml ? 'block' : 'none';
+
+        // Org names
+        const orgParent = ($('orgParent').value || '').trim();
+        const orgName = ($('orgName').value || '').trim();
+        $('previewOrgParent').textContent = orgParent;
+        $('previewOrgParent').style.display = orgParent ? 'block' : 'none';
+        $('previewOrgName').textContent = orgName || 'TÊN CƠ QUAN BAN HÀNH';
+
+        // Doc number & code
+        const rawNum = ($('docNumber').value || '').trim();
+        const code = ($('docCode').value || '').trim().toUpperCase();
+        const numFormatted = padDocNumber(rawNum);
+        $('previewDocNum').textContent = `Số: ${numFormatted}/${code || '...'}`;
+
+        // Subject
+        const subject = ($('docSubject').value || '').trim();
+        if (typeInfo.hasTitleBlock) {
+          $('previewDispatchSubject').style.display = 'none';
+          $('previewDispatchRow').style.display = 'none';
+          $('previewTitleBlock').style.display = 'block';
+          $('previewDocTypeTitle').textContent = typeInfo.label;
+          $('previewDocSubjectTitle').textContent = subject || 'Về việc ...';
+        } else {
+          $('previewTitleBlock').style.display = 'none';
+          $('previewDispatchRow').style.display = 'table-row';
+          $('previewDispatchSubject').style.display = 'block';
+          $('previewDispatchSubject').textContent = subject ? `V/v ${subject}` : 'V/v ...';
+        }
+
+        // Date & place
+        const place = ($('docPlace').value || '').trim() || 'Địa danh';
+        const dateStr = formatVietnameseDate($('docDate').value);
+        $('previewDatePlace').textContent = `${place}, ${dateStr}`;
+
+        // Signer (TT 68 Mục II.7: quyền hạn ghép cùng dòng với chức vụ cấp trưởng)
+        const auth = ($('signerAuth').value || '').trim();
+        const sTitle = ($('signerTitle').value || '').trim() || 'CHỨC VỤ NGƯỜI KÝ';
+        const sSubTitle = ($('signerSubTitle').value || '').trim();
+        const sRank = ($('signerRank').value || '').trim();
+        const sName = ($('signerName').value || '').trim();
+
+        const line1 = auth ? `${auth} ${sTitle}` : sTitle;
+        $('previewSignerAuth').textContent = line1;
+        $('previewSignerAuth').style.display = 'block';
+        $('previewSignerTitle').textContent = sSubTitle;
+        $('previewSignerTitle').style.display = sSubTitle ? 'block' : 'none';
+        $('previewSignerName').textContent = [sRank, sName].filter(Boolean).join(' ');
+
+        // Recipients & draft meta (ô số 12)
+        const recs = ($('docRecipients').value || '').split('\n').map(l => l.trim()).filter(Boolean);
+        $('previewRecipients').innerHTML = recs.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+        const draftMeta = ($('docDraftMeta').value || '').trim();
+        $('previewDraftMeta').textContent = draftMeta;
+        $('previewDraftMeta').style.display = draftMeta ? 'block' : 'none';
+
+        // Contact Footer
+        const showContact = $('showContactFooter').checked;
+        const addr = ($('contactAddress').value || '').trim();
+        const phone = ($('contactPhone').value || '').trim();
+        const email = ($('contactEmail').value || '').trim();
+        if (showContact && (addr || phone || email)) {
+          const parts = [];
+          if (addr) parts.push(`Địa chỉ: ${escapeHtml(addr)}`);
+          const line2 = [];
+          if (phone) line2.push(`ĐT: ${escapeHtml(phone)}`);
+          if (email) line2.push(`Email: ${escapeHtml(email)}`);
+          if (line2.length) parts.push(line2.join('  |  '));
+          $('previewContactFooter').innerHTML = parts.join('<br/>');
+          $('previewContactFooter').style.display = 'block';
+        } else {
+          $('previewContactFooter').style.display = 'none';
+        }
+
+        updateStats();
+        runComplianceCheck();
+      }
+
+      // Word/Char/Page Stats
+      function updateStats() {
+        const text = ($('docBody').innerText || '').trim();
+        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        const chars = text.length;
+        $('statusStats').textContent = `${words.toLocaleString('vi-VN')} từ • ${chars.toLocaleString('vi-VN')} ký tự`;
+
+        // Approximate page count from A4 sheet height (297mm ~ 1122px at 96dpi)
+        const sheetH = $('a4Sheet').scrollHeight;
+        const pagePx = isLandscape ? 794 : 1122;
+        const estPages = Math.max(1, Math.ceil((sheetH - 12) / pagePx));
+        $('statusPages').textContent = `Ước tính: ${estPages} trang A4`;
+      }
+
+      // Real-time Compliance Checker (TT 68/2023/TT-BQP & NĐ 30/2020/NĐ-CP)
+      function runComplianceCheck() {
+        const checks = [];
+        const mT = parseInt($('marginTop').value, 10) || 0;
+        const mB = parseInt($('marginBottom').value, 10) || 0;
+        const mL = parseInt($('marginLeft').value, 10) || 0;
+        const mR = parseInt($('marginRight').value, 10) || 0;
+        const fSize = parseInt($('docFontSize').value, 10) || 0;
+        const qhSize = parseInt($('headerFontSize').value, 10) || 0;
+        const lH = parseFloat($('lineHeight').value) || 0;
+        const orgName = ($('orgName').value || '').trim();
+        const rawNum = ($('docNumber').value || '').trim();
+        const code = ($('docCode').value || '').trim();
+        const place = ($('docPlace').value || '').trim();
+        const dateVal = $('docDate').value;
+        const subject = ($('docSubject').value || '').trim();
+        const sTitle = ($('signerTitle').value || '').trim();
+        const sName = ($('signerName').value || '').trim();
+        const recs = ($('docRecipients').value || '').trim();
+        const bodyText = ($('docBody').innerText || '').trim();
+
+        // 1. Margins
+        const marginOk = (mT >= 20 && mT <= 25) && (mB >= 20 && mB <= 25) && (mL >= 30 && mL <= 35) && (mR >= 15 && mR <= 20);
+        checks.push({
+          title: 'Căn lề A4 chuẩn',
+          detail: marginOk ? `Đạt (T${mT}, D${mB}, Tr${mL}, P${mR} mm)` : `Lệch khung chuẩn (T/D 20–25, Tr 30–35, P 15–20 mm)`,
+          status: marginOk ? 'ok' : 'error',
+          focus: 'marginTop',
+          tab: 'layout'
+        });
+
+        // 2. Font size & Line height (TT 68 cố định: nội dung 14pt, QH/TN/CQ 13pt)
+        const isTT68 = $('standardPreset').value === 'tt68';
+        const fontOk = isTT68
+          ? (fSize === 14 && qhSize === 13)
+          : ((fSize >= 13 && fSize <= 14) && (qhSize >= 12 && qhSize <= 13));
+        checks.push({
+          title: isTT68 ? 'Cỡ chữ chuẩn TT 68 (14pt / 13pt)' : 'Cỡ chữ nội dung & Quốc hiệu',
+          detail: fontOk
+            ? `Nội dung ${fSize}pt, Quốc hiệu ${qhSize}pt`
+            : (isTT68 ? `TT 68 yêu cầu: Nội dung 14pt, Quốc hiệu/Tiêu ngữ/CQ 13pt` : `Khuyến nghị: Nội dung 13–14pt, Quốc hiệu 12–13pt`),
+          status: fontOk ? 'ok' : 'warn',
+          focus: 'docFontSize',
+          tab: 'layout'
+        });
+
+        const lhOk = lH >= 1.0 && lH <= 1.5;
+        checks.push({
+          title: 'Giãn dòng chuẩn (1.0 – 1.5)',
+          detail: lhOk ? `Đang dùng ${lH}` : `Ngoài biên độ chuẩn`,
+          status: lhOk ? 'ok' : 'warn',
+          focus: 'lineHeight',
+          tab: 'layout'
+        });
+
+        // 3. Org name
+        checks.push({
+          title: 'Tên cơ quan ban hành',
+          detail: orgName ? orgName.toUpperCase() : 'Chưa nhập tên cơ quan ban hành',
+          status: orgName ? 'ok' : 'error',
+          focus: 'orgName',
+          tab: 'meta'
+        });
+
+        // 4. Number & Code
+        const numHasZeroOk = !rawNum || !/^[1-9]$/.test(rawNum) || rawNum.startsWith('0');
+        const numComplete = Boolean(rawNum && code);
+        checks.push({
+          title: 'Số, ký hiệu văn bản',
+          detail: !numComplete
+            ? 'Cần nhập đầy đủ số và ký hiệu'
+            : (numHasZeroOk ? `Số: ${padDocNumber(rawNum)}/${code.toUpperCase()}` : 'Số < 10 đã tự thêm số 0 khi hiển thị'),
+          status: !numComplete ? 'warn' : 'ok',
+          focus: 'docNumber',
+          tab: 'meta'
+        });
+
+        // 5. Place & Date (TT 68 Mục II.4.a)
+        const placeAbbrWarn = /^tp\.?\s*(hồ chí minh|hcm|điện biên phủ)/i.test(place);
+        checks.push({
+          title: 'Địa danh & ngày ban hành',
+          detail: (!place || !dateVal)
+            ? 'Thiếu địa danh hoặc ngày ban hành'
+            : (placeAbbrWarn
+                ? `TT 68: Không viết tắt "TP." với tên người/sự kiện lịch sử (vd: Thành phố Hồ Chí Minh)`
+                : `${place}, ${formatVietnameseDate(dateVal)}`),
+          status: (!place || !dateVal) ? 'error' : (placeAbbrWarn ? 'warn' : 'ok'),
+          focus: 'docPlace',
+          tab: 'meta'
+        });
+
+        // 6. Subject
+        checks.push({
+          title: 'Trích yếu nội dung',
+          detail: subject ? 'Đã có trích yếu ngắn gọn' : 'Chưa nhập trích yếu nội dung',
+          status: subject ? 'ok' : 'error',
+          focus: 'docSubject',
+          tab: 'meta'
+        });
+
+        // 7. Signer & Recipients
+        checks.push({
+          title: 'Chức vụ & người ký',
+          detail: (sTitle && sName) ? `${sTitle} – ${sName}` : 'Chưa điền đủ chức vụ hoặc họ tên người ký',
+          status: (sTitle && sName) ? 'ok' : 'warn',
+          focus: 'signerName',
+          tab: 'meta'
+        });
+
+        checks.push({
+          title: 'Nơi nhận',
+          detail: recs ? 'Đã có danh sách nơi nhận' : 'Chưa có nơi nhận (tối thiểu nơi lưu VT)',
+          status: recs ? 'ok' : 'error',
+          focus: 'docRecipients',
+          tab: 'meta'
+        });
+
+        // 8. Body check (no emoji, ending ./., basis lines)
+        const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+        const hasEmoji = emojiRegex.test(bodyText) || emojiRegex.test(subject);
+        const endsWithSlash = bodyText.endsWith('./.');
+        const basisHasDash = Array.from($('docBody').querySelectorAll('p.doc-basis')).some(p => /^\s*-/.test(p.innerText || ''));
+        checks.push({
+          title: 'Nội dung & kết thúc văn bản (./.)',
+          detail: !bodyText
+            ? 'Chưa có nội dung văn bản'
+            : (hasEmoji
+                ? 'Phát hiện ký tự biểu tượng/emoji (không dùng trong VB hành chính)'
+                : (basisHasDash
+                    ? 'TT 68: Căn cứ ban hành không được có gạch đầu dòng (-)'
+                    : (!endsWithSlash ? 'TT 68: Cuối nội dung văn bản cần có dấu chấm hết (./.)' : 'Không có emoji, kết thúc đúng chuẩn (./.)'))),
+          status: !bodyText ? 'error' : (hasEmoji ? 'error' : ((basisHasDash || !endsWithSlash) ? 'warn' : 'ok')),
+          focus: 'docBody',
+          tab: null
+        });
+
+        // Score calc
+        const total = checks.length;
+        const errors = checks.filter(c => c.status === 'error').length;
+        const warns = checks.filter(c => c.status === 'warn').length;
+        const rawScore = Math.max(0, Math.round(((total - errors * 1 - warns * 0.5) / total) * 100));
+
+        const circle = $('scoreCircle');
+        const headerBadge = $('headerScoreBadge');
+        $('scoreSubText').textContent = `${errors} lỗi • ${warns} cảnh báo`;
+
+        if (rawScore >= 90) {
+          circle.className = 'w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-500 flex items-center justify-center text-base font-bold shrink-0';
+          headerBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10.5px] font-bold';
+          $('scoreStatusText').textContent = 'Đạt chuẩn thể thức';
+        } else if (rawScore >= 70) {
+          circle.className = 'w-12 h-12 rounded-full bg-amber-100 text-amber-800 border-2 border-amber-500 flex items-center justify-center text-base font-bold shrink-0';
+          headerBadge.className = 'px-1.5 py-0.5 rounded bg-amber-500 text-white text-[10.5px] font-bold';
+          $('scoreStatusText').textContent = 'Cần bổ sung nhẹ';
+        } else {
+          circle.className = 'w-12 h-12 rounded-full bg-rose-100 text-rose-800 border-2 border-rose-500 flex items-center justify-center text-base font-bold shrink-0';
+          headerBadge.className = 'px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10.5px] font-bold';
+          $('scoreStatusText').textContent = 'Chưa đạt thể thức';
+        }
+        circle.textContent = rawScore;
+        headerBadge.textContent = rawScore;
+
+        // Render list
+        const listEl = $('complianceList');
+        listEl.innerHTML = '';
+        checks.forEach(item => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'w-full text-left p-2 rounded-lg border transition flex items-start gap-2 ' +
+            (item.status === 'ok'
+              ? 'border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50'
+              : item.status === 'warn'
+                ? 'border-amber-200 bg-amber-50/60 hover:bg-amber-50'
+                : 'border-rose-200 bg-rose-50/60 hover:bg-rose-50');
+          const icon = item.status === 'ok'
+            ? '<span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] shrink-0">✓</span>'
+            : item.status === 'warn'
+              ? '<span class="mt-0.5 w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">!</span>'
+              : '<span class="mt-0.5 w-4 h-4 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0">×</span>';
+          card.innerHTML = `${icon}<div class="min-w-0 flex-1"><div class="text-[11.5px] font-semibold text-slate-800 leading-tight">${escapeHtml(item.title)}</div><div class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">${escapeHtml(item.detail)}</div></div>`;
+          card.addEventListener('click', () => {
+            if (item.tab) switchLeftTab(item.tab);
+            const target = $(item.focus);
+            if (target) {
+              target.focus();
+              if (item.focus !== 'docBody') target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+          listEl.appendChild(card);
+        });
+      }
+
+      // Normalize Body HTML (clean pasted junk, standardize spacing/punctuation)
+      function autoNormalizeBody() {
+        const bodyEl = $('docBody');
+        // Remove inline styles for font-family, color, background-color pasted from web/Zalo
+        bodyEl.querySelectorAll('*').forEach(node => {
+          if (node.tagName === 'TABLE' || node.tagName === 'TH' || node.tagName === 'TD' || node.tagName === 'TR') {
+            return;
+          }
+          if (node.style) {
+            node.style.fontFamily = '';
+            node.style.fontSize = '';
+            node.style.color = '';
+            node.style.backgroundColor = '';
+            node.style.lineHeight = '';
+          }
+          if (node.tagName === 'FONT') {
+            node.removeAttribute('face');
+            node.removeAttribute('color');
+            node.removeAttribute('size');
+          }
+        });
+
+        // Remove empty paragraphs and normalize whitespace in text nodes
+        const paragraphs = Array.from(bodyEl.querySelectorAll('p'));
+        paragraphs.forEach(p => {
+          const text = (p.innerText || '').replace(/\u00a0/g, ' ').trim();
+          if (!text) {
+            p.remove();
+            return;
+          }
+          // Walk text nodes for punctuation & double-space fixes
+          const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+          let tNode;
+          while ((tNode = walker.nextNode())) {
+            let v = tNode.nodeValue;
+            v = v.replace(/[ \t]{2,}/g, ' ');
+            v = v.replace(/\s+([,.;:!?])/g, '$1');
+            v = v.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '');
+            tNode.nodeValue = v;
+          }
+        });
+
+        // Force standard Times New Roman + justify alignment
+        $('lineHeight').value = '1.35';
+        $('paraSpace').value = '6';
+        $('firstIndent').value = '1.27cm';
+        applyLayoutStyles();
+        persistCurrentState();
+        updateStats();
+        showToast('Đã chuẩn hóa phông chữ, khoảng cách và dấu câu!', 'success');
+      }
+
+      // Convert state to object
+      function captureState() {
+        return {
+          id: currentDraftId || ('draft_' + Date.now()),
+          updatedAt: new Date().toISOString(),
+          docType: $('docType').value,
+          stampUrgency: $('stampUrgency').value,
+          stampSecret: $('stampSecret').value,
+          stampScope: $('stampScope').value,
+          orgParent: $('orgParent').value,
+          orgName: $('orgName').value,
+          docNumber: $('docNumber').value,
+          docCode: $('docCode').value,
+          docPlace: $('docPlace').value,
+          docDate: $('docDate').value,
+          docSubject: $('docSubject').value,
+          signerAuth: $('signerAuth').value,
+          signerTitle: $('signerTitle').value,
+          signerSubTitle: $('signerSubTitle').value,
+          signerRank: $('signerRank').value,
+          signerName: $('signerName').value,
+          recipients: $('docRecipients').value,
+          docDraftMeta: $('docDraftMeta').value,
+          showContactFooter: $('showContactFooter').checked,
+          contactAddress: $('contactAddress').value,
+          contactPhone: $('contactPhone').value,
+          contactEmail: $('contactEmail').value,
+          standardPreset: $('standardPreset').value,
+          marginTop: $('marginTop').value,
+          marginBottom: $('marginBottom').value,
+          marginLeft: $('marginLeft').value,
+          marginRight: $('marginRight').value,
+          docFontSize: $('docFontSize').value,
+          headerFontSize: $('headerFontSize').value,
+          lineHeight: $('lineHeight').value,
+          paraSpace: $('paraSpace').value,
+          firstIndent: $('firstIndent').value,
+          isLandscape: isLandscape,
+          body: $('docBody').innerHTML
+        };
+      }
+
+      function applyState(st) {
+        if (!st) return;
+        currentDraftId = st.id || null;
+        $('docType').value = st.docType || 'cong_van';
+        $('stampUrgency').value = st.stampUrgency || '';
+        $('stampSecret').value = st.stampSecret || '';
+        $('stampScope').value = st.stampScope || '';
+        $('orgParent').value = st.orgParent || '';
+        $('orgName').value = st.orgName || '';
+        $('docNumber').value = st.docNumber || '';
+        $('docCode').value = st.docCode || '';
+        $('docPlace').value = st.docPlace || 'TP. Hồ Chí Minh';
+        $('docDate').value = st.docDate || getTodayISO();
+        $('docSubject').value = st.docSubject || '';
+        $('signerAuth').value = st.signerAuth || '';
+        $('signerTitle').value = st.signerTitle || '';
+        $('signerSubTitle').value = st.signerSubTitle || '';
+        $('signerRank').value = st.signerRank || '';
+        $('signerName').value = st.signerName || '';
+        $('docRecipients').value = st.recipients || '';
+        $('docDraftMeta').value = st.docDraftMeta || '';
+        $('showContactFooter').checked = Boolean(st.showContactFooter);
+        $('contactAddress').value = st.contactAddress || '';
+        $('contactPhone').value = st.contactPhone || '';
+        $('contactEmail').value = st.contactEmail || '';
+        if (st.standardPreset) $('standardPreset').value = st.standardPreset;
+        if (st.marginTop) $('marginTop').value = st.marginTop;
+        if (st.marginBottom) $('marginBottom').value = st.marginBottom;
+        if (st.marginLeft) $('marginLeft').value = st.marginLeft;
+        if (st.marginRight) $('marginRight').value = st.marginRight;
+        if (st.docFontSize) $('docFontSize').value = st.docFontSize;
+        if (st.headerFontSize) $('headerFontSize').value = st.headerFontSize;
+        if (st.lineHeight) $('lineHeight').value = st.lineHeight;
+        if (st.paraSpace) $('paraSpace').value = st.paraSpace;
+        if (st.firstIndent) $('firstIndent').value = st.firstIndent;
+        isLandscape = Boolean(st.isLandscape);
+        updateOrientationBtns();
+        $('docBody').innerHTML = st.body || '<p>Nhập nội dung văn bản tại đây...</p>';
+        applyLayoutStyles();
+        renderDocumentMeta();
+      }
+
+      function persistCurrentState() {
+        safeWriteStorage(CURRENT_DRAFT_KEY, captureState());
+      }
+
+      // Drafts Management
+      function loadDraftsList() {
+        return safeReadStorage(STORAGE_KEY, []);
+      }
+
+      function saveCurrentToDrafts() {
+        const st = captureState();
+        currentDraftId = st.id;
+        const drafts = loadDraftsList();
+        const idx = drafts.findIndex(d => d.id === st.id);
+        if (idx >= 0) {
+          drafts[idx] = st;
+        } else {
+          drafts.unshift(st);
+        }
+        safeWriteStorage(STORAGE_KEY, drafts);
+        safeWriteStorage(CURRENT_DRAFT_KEY, st);
+        renderDraftsList();
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        $('statusAutosave').textContent = `Đã lưu lúc ${hh}:${mm}`;
+        showToast('Đã lưu bản nháp vào trình duyệt!', 'success');
+      }
+
+      function renderDraftsList() {
+        const drafts = loadDraftsList();
+        $('draftCount').textContent = drafts.length;
+        const container = $('draftsList');
+        container.innerHTML = '';
+
+        if (drafts.length === 0) {
+          container.innerHTML = '<div class="text-xs text-slate-500 text-center py-6 border border-dashed border-slate-200 rounded-lg">Chưa có bản nháp nào được lưu. Nhấn <strong>Lưu nháp</strong> ở thanh trên để lưu.</div>';
+          return;
+        }
+
+        drafts.forEach(d => {
+          const dt = new Date(d.updatedAt || Date.now());
+          const dateLabel = `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+          const typeInfo = DOC_TYPES[d.docType] || DOC_TYPES.cong_van;
+          const isCurrent = d.id === currentDraftId;
+          const el = document.createElement('div');
+          el.className = 'p-2.5 rounded-lg border transition ' + (isCurrent ? 'border-[#1b365d] bg-blue-50/40' : 'border-slate-200 bg-white hover:border-slate-300');
+          el.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="text-[10.5px] font-semibold text-blue-800 uppercase">${escapeHtml(typeInfo.label)} • ${escapeHtml(padDocNumber(d.docNumber))}/${escapeHtml(d.docCode || '...')}</div>
+                <div class="text-xs font-semibold text-slate-800 truncate mt-0.5">${escapeHtml(d.docSubject || 'Chưa đặt trích yếu')}</div>
+                <div class="text-[10.5px] text-slate-500 mt-0.5">${escapeHtml(dateLabel)}</div>
+              </div>
+              <button class="del-draft p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="Xóa bản nháp">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+            <div class="flex gap-1.5 mt-2">
+              <button class="open-draft flex-1 py-1 rounded text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-800">Mở bản này</button>
+            </div>
+          `;
+          el.querySelector('.open-draft').addEventListener('click', () => {
+            applyState(d);
+            persistCurrentState();
+            renderDraftsList();
+            showToast('Đã mở bản nháp!', 'success');
+          });
+          el.querySelector('.del-draft').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openConfirm('Xóa bản nháp?', `Bạn có chắc muốn xóa "${d.docSubject || 'Bản nháp không tên'}"?`, () => {
+              const next = loadDraftsList().filter(x => x.id !== d.id);
+              safeWriteStorage(STORAGE_KEY, next);
+              if (currentDraftId === d.id) currentDraftId = null;
+              renderDraftsList();
+              showToast('Đã xóa bản nháp.', 'warn');
+            });
+          });
+          container.appendChild(el);
+        });
+      }
+
+      // Export Word-compatible .doc file with exact A4 margins & borderless standard tables
+      function exportToWord() {
+        const mT = $('marginTop').value;
+        const mB = $('marginBottom').value;
+        const mL = $('marginLeft').value;
+        const mR = $('marginRight').value;
+        const fSize = $('docFontSize').value;
+        const isTT68Exp = $('standardPreset').value === 'tt68';
+        const qhSize = $('headerFontSize').value;
+        const tnSize = isTT68Exp ? qhSize : Math.min(14, parseInt(qhSize, 10) + 1);
+        const lH = $('lineHeight').value;
+        const pS = $('paraSpace').value;
+        const ind = $('firstIndent').value;
+
+        const typeKey = $('docType').value;
+        const typeInfo = DOC_TYPES[typeKey] || DOC_TYPES.cong_van;
+        const orgParent = escapeHtml(($('orgParent').value || '').trim());
+        const orgName = escapeHtml(($('orgName').value || '').trim() || 'TÊN CƠ QUAN BAN HÀNH');
+        const numFormatted = padDocNumber($('docNumber').value);
+        const code = escapeHtml(($('docCode').value || '').trim().toUpperCase() || '...');
+        const place = escapeHtml(($('docPlace').value || '').trim() || 'Địa danh');
+        const dateStr = formatVietnameseDate($('docDate').value);
+        const subject = escapeHtml(($('docSubject').value || '').trim());
+        const auth = escapeHtml(($('signerAuth').value || '').trim());
+        const sTitle = escapeHtml(($('signerTitle').value || '').trim() || 'CHỨC VỤ NGƯỜI KÝ');
+        const sSubTitle = escapeHtml(($('signerSubTitle').value || '').trim());
+        const sRank = escapeHtml(($('signerRank').value || '').trim());
+        const sName = escapeHtml(($('signerName').value || '').trim());
+        const draftMeta = escapeHtml(($('docDraftMeta').value || '').trim());
+        const signerLine1 = auth ? `${auth} ${sTitle}` : sTitle;
+        const signerFullName = [sRank, sName].filter(Boolean).join(' ');
+        const recs = ($('docRecipients').value || '').split('\n').map(l => l.trim()).filter(Boolean)
+          .map(l => `<div style="margin:0; padding:0;">${escapeHtml(l)}</div>`).join('');
+
+        const titleSection = typeInfo.hasTitleBlock
+          ? `<div style="text-align:center; margin-top:12pt; margin-bottom:10pt;">
+               <div style="font-size:14pt; font-weight:bold; text-transform:uppercase;">${escapeHtml(typeInfo.label)}</div>
+               <div style="font-size:13.5pt; font-weight:bold; margin-top:2pt;">${subject || 'Về việc ...'}</div>
+               <hr style="width:120pt; border:none; border-top:1px solid #000; margin:3pt auto;" />
+             </div>`
+          : '';
+
+        const dispatchSub = !typeInfo.hasTitleBlock
+          ? `<div style="font-size:12pt; margin-top:4pt;">V/v ${subject || '...'}</div>`
+          : '';
+
+        const contactSection = $('showContactFooter').checked && ($('contactAddress').value || $('contactPhone').value || $('contactEmail').value)
+          ? `<div style="border-top:1px solid #000; margin-top:18pt; padding-top:4pt; font-size:11pt;">
+               ${$('contactAddress').value ? `Địa chỉ: ${escapeHtml($('contactAddress').value)}<br/>` : ''}
+               ${[$('contactPhone').value ? `ĐT: ${escapeHtml($('contactPhone').value)}` : '', $('contactEmail').value ? `Email: ${escapeHtml($('contactEmail').value)}` : ''].filter(Boolean).join(' | ')}
+             </div>`
+          : '';
+
+        const pageOrientation = isLandscape ? 'landscape' : 'portrait';
+        const pageSize = isLandscape ? '29.7cm 21cm' : '21cm 29.7cm';
+
+        const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+          xmlns:w="urn:schemas-microsoft-com:office:word"
+          xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>${subject || 'Van ban hanh chinh'}</title>
+          <style>
+            @page Section1 {
+              size: ${pageSize};
+              mso-page-orientation: ${pageOrientation};
+              margin: ${mT}mm ${mR}mm ${mB}mm ${mL}mm;
+            }
+            div.Section1 { page: Section1; }
+            body {
+              font-family: "Times New Roman", Times, serif;
+              font-size: ${fSize}pt;
+              line-height: ${lH};
+              color: #000000;
+            }
+            p {
+              margin-top: 0;
+              margin-bottom: ${pS}pt;
+              text-align: justify;
+              text-indent: ${ind};
+            }
+            p.no-indent { text-indent: 0; }
+            p.doc-basis { font-style: italic; margin-bottom: 4pt; }
+            p.doc-heading-center { text-align: center; font-weight: bold; text-indent: 0; }
+            table.content-tbl { width: 100%; border-collapse: collapse; margin: 6pt 0; font-size: 12pt; }
+            table.content-tbl th, table.content-tbl td { border: 1px solid #000; padding: 4pt 6pt; text-indent: 0; }
+          </style>
+        </head>
+        <body>
+          <div class="Section1">
+            <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:10pt;">
+              <tr>
+                <td style="width:40%; vertical-align:bottom; text-align:center; border:none; padding:0 4pt 1pt 0;">
+                  <div style="font-size:${qhSize}pt; text-transform:uppercase; line-height:1.15;">${orgParent || '&nbsp;'}</div>
+                </td>
+                <td style="width:60%; vertical-align:bottom; text-align:center; border:none; padding:0 0 1pt 4pt;">
+                  <div style="font-size:${qhSize}pt; font-weight:bold; text-transform:uppercase; line-height:1.15;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:40%; vertical-align:top; text-align:center; border:none; padding:0 4pt 0 0;">
+                  <div style="font-size:${qhSize}pt; font-weight:bold; text-transform:uppercase; line-height:1.15;">${orgName}</div>
+                  <hr style="width:70pt; border:none; border-top:1px solid #000; margin:2pt auto 0 auto;" />
+                </td>
+                <td style="width:60%; vertical-align:top; text-align:center; border:none; padding:0 0 0 4pt;">
+                  <div style="font-size:${tnSize}pt; font-weight:bold; line-height:1.15;"><span style="border-bottom:1px solid #000; padding-bottom:1pt;">Độc lập - Tự do - Hạnh phúc</span></div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:40%; vertical-align:top; text-align:center; border:none; padding:6pt 4pt 0 0;">
+                  <div style="font-size:13pt; line-height:1.2;">Số: ${numFormatted}/${code}</div>
+                  ${dispatchSub}
+                </td>
+                <td style="width:60%; vertical-align:top; text-align:center; border:none; padding:6pt 0 0 4pt;">
+                  <div style="font-size:13pt; font-style:italic; line-height:1.2;">${place}, ${dateStr}</div>
+                </td>
+              </tr>
+            </table>
+            ${titleSection}
+            <div>${$('docBody').innerHTML.replace(/<table/g, '<table class="content-tbl"')}</div>
+            <table style="width:100%; border-collapse:collapse; border:none; margin-top:14pt;">
+              <tr>
+                <td style="width:50%; vertical-align:top; border:none; font-size:11pt; line-height:1.3;">
+                  <div style="font-size:12pt; font-weight:bold; font-style:italic;">Nơi nhận:</div>
+                  ${recs}
+                  ${draftMeta ? `<div style="font-size:11pt; margin-top:4pt;">${draftMeta}</div>` : ''}
+                </td>
+                <td style="width:50%; vertical-align:top; text-align:center; border:none;">
+                  <div style="font-size:14pt; font-weight:bold; text-transform:uppercase;">${signerLine1}</div>
+                  ${sSubTitle ? `<div style="font-size:14pt; font-weight:bold; text-transform:uppercase;">${sSubTitle}</div>` : ''}
+                  <div style="height:60pt;">&nbsp;</div>
+                  <div style="font-size:14pt; font-weight:bold;">${signerFullName}</div>
+                </td>
+              </tr>
+            </table>
+            ${contactSection}
+          </div>
+        </body>
+        </html>`;
+
+        const blob = new Blob(['\ufeff' + wordHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const safeCode = ($('docCode').value || 'VB').replace(/[^a-zA-Z0-9_-]/g, '');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeCode}_${numFormatted}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Đã xuất file Word: ${safeCode}_${numFormatted}.doc`, 'success');
+      }
+
+      // Tabs
+      function switchLeftTab(tabName) {
+        document.querySelectorAll('[data-left-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.leftTab === tabName);
+        });
+        ['meta', 'layout', 'templates'].forEach(t => {
+          $('leftTab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+      }
+
+      function switchRightTab(tabName) {
+        document.querySelectorAll('[data-right-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.rightTab === tabName);
+        });
+        ['check', 'drafts'].forEach(t => {
+          $('rightTab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+      }
+
+      function updateZoom(val) {
+        currentZoom = Math.max(0.5, Math.min(1.25, val));
+        $('a4ZoomWrapper').style.transform = `scale(${currentZoom})`;
+        $('zoomLabel').textContent = Math.round(currentZoom * 100) + '%';
+      }
+
+      function fitZoom() {
+        const deskW = $('deskArea').clientWidth - 40;
+        const paperW = isLandscape ? 1122 : 794;
+        const ratio = Math.min(1.0, Math.max(0.5, deskW / paperW));
+        updateZoom(ratio);
+      }
+
+      function updateOrientationBtns() {
+        if (isLandscape) {
+          $('btnLandscape').className = 'flex-1 py-1.5 px-2 text-xs font-medium rounded border border-[#1b365d] bg-[#1b365d] text-white';
+          $('btnPortrait').className = 'flex-1 py-1.5 px-2 text-xs font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100';
+        } else {
+          $('btnPortrait').className = 'flex-1 py-1.5 px-2 text-xs font-medium rounded border border-[#1b365d] bg-[#1b365d] text-white';
+          $('btnLandscape').className = 'flex-1 py-1.5 px-2 text-xs font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100';
+        }
+      }
+
+      function renderTemplates() {
+        const list = $('templateList');
+        list.innerHTML = '';
+        TEMPLATES.forEach(tpl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition';
+          btn.innerHTML = `<div class="text-xs font-semibold text-slate-800">${escapeHtml(tpl.name)}</div><div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(tpl.desc)}</div>`;
+          btn.addEventListener('click', () => {
+            openConfirm('Áp dụng mẫu mới?', `Nội dung hiện tại sẽ được thay bằng mẫu "${tpl.name}".`, () => {
+              currentDraftId = null;
+              applyState({
+                ...captureState(),
+                ...tpl.data,
+                docDate: $('docDate').value || getTodayISO()
+              });
+              persistCurrentState();
+              showToast(`Đã áp dụng mẫu: ${tpl.name}`, 'success');
+            });
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function insertHtmlAtCursor(html) {
+        const bodyEl = $('docBody');
+        bodyEl.focus();
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && bodyEl.contains(sel.anchorNode)) {
+          document.execCommand('insertHTML', false, html);
+        } else {
+          bodyEl.innerHTML += html;
+        }
+        persistCurrentState();
+        updateStats();
+        runComplianceCheck();
+      }
+
+      // Bind Events
+      document.querySelectorAll('[data-left-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchLeftTab(btn.dataset.leftTab));
+      });
+      document.querySelectorAll('[data-right-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchRightTab(btn.dataset.rightTab));
+      });
+
+      // Mobile drawers
+      $('btnToggleLeft').addEventListener('click', () => {
+        $('leftPanel').classList.toggle('open');
+        $('rightPanel').classList.remove('open');
+      });
+      $('btnToggleRight').addEventListener('click', () => {
+        $('rightPanel').classList.toggle('open');
+        $('leftPanel').classList.remove('open');
+      });
+
+      // Meta Inputs
+      ['docType', 'stampUrgency', 'stampSecret', 'stampScope', 'orgParent', 'orgName', 'docNumber', 'docCode',
+        'docPlace', 'docDate', 'docSubject', 'signerAuth', 'signerTitle', 'signerSubTitle', 'signerRank', 'signerName',
+        'docRecipients', 'docDraftMeta', 'showContactFooter', 'contactAddress', 'contactPhone', 'contactEmail'
+      ].forEach(id => {
+        $(id).addEventListener('input', () => {
+          renderDocumentMeta();
+          persistCurrentState();
+        });
+        $(id).addEventListener('change', () => {
+          if (id === 'docType') {
+            const def = DOC_TYPES[$('docType').value];
+            if (def && !($('docCode').value || '').trim()) $('docCode').value = def.defaultCode;
+          }
+          renderDocumentMeta();
+          persistCurrentState();
+        });
+      });
+
+      // Layout Inputs
+      ['marginTop', 'marginBottom', 'marginLeft', 'marginRight', 'docFontSize', 'headerFontSize',
+        'lineHeight', 'paraSpace', 'firstIndent', 'toggleGuides'
+      ].forEach(id => {
+        $(id).addEventListener('input', () => {
+          if (['marginTop', 'marginBottom', 'marginLeft', 'marginRight'].includes(id)) {
+            $('standardPreset').value = 'custom';
+          }
+          applyLayoutStyles();
+          persistCurrentState();
+        });
+      });
+
+      $('standardPreset').addEventListener('change', () => {
+        const val = $('standardPreset').value;
+        if (val === 'tt68' || val === 'nd30') {
+          $('marginTop').value = 20;
+          $('marginBottom').value = 20;
+          $('marginLeft').value = 30;
+          $('marginRight').value = 15;
+          $('docFontSize').value = val === 'tt68' ? '14' : '13';
+          $('headerFontSize').value = val === 'tt68' ? '13' : '12';
+          $('lineHeight').value = '1.35';
+          $('paraSpace').value = '6';
+          $('firstIndent').value = '1.27cm';
+          $('standardNote').textContent = val === 'tt68'
+            ? 'TT 68/2023/TT-BQP: Khổ A4, lề mặt trước T/D 20–25, Tr 30–35, P 15–20 mm (mặt sau: Tr 15–20, P 30–35 mm). Times New Roman Unicode; QH/TN/CQ cỡ 13pt, nội dung cỡ 14pt.'
+            : 'NĐ 30/2020/NĐ-CP: Khổ A4, lề T/D 20–25mm, Tr 30–35mm, P 15–20mm, Times New Roman Unicode (nội dung 13–14pt, QH 12–13pt).';
+          applyLayoutStyles();
+          persistCurrentState();
+          showToast('Đã áp dụng bộ thông số chuẩn!', 'success');
+        }
+      });
+
+      $('btnResetMargins').addEventListener('click', () => {
+        $('marginTop').value = 20;
+        $('marginBottom').value = 20;
+        $('marginLeft').value = 30;
+        $('marginRight').value = 15;
+        $('standardPreset').value = 'tt68';
+        applyLayoutStyles();
+        persistCurrentState();
+        showToast('Đã đặt lại lề chuẩn A4 (20-20-30-15 mm).', 'success');
+      });
+
+      $('btnPortrait').addEventListener('click', () => {
+        isLandscape = false;
+        updateOrientationBtns();
+        applyLayoutStyles();
+        fitZoom();
+        persistCurrentState();
+      });
+      $('btnLandscape').addEventListener('click', () => {
+        isLandscape = true;
+        updateOrientationBtns();
+        applyLayoutStyles();
+        fitZoom();
+        persistCurrentState();
+      });
+
+      // Body Editor live listeners
+      $('docBody').addEventListener('input', () => {
+        updateStats();
+        runComplianceCheck();
+        persistCurrentState();
+      });
+
+      // Rich Formatting Toolbar
+      document.querySelectorAll('[data-cmd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $('docBody').focus();
+          document.execCommand(btn.dataset.cmd, false, null);
+          persistCurrentState();
+        });
+      });
+
+      $('btnInsertTable').addEventListener('click', () => {
+        insertHtmlAtCursor(`
+          <table>
+            <thead>
+              <tr><th style="width:10%;">STT</th><th style="width:45%;">Nội dung công việc</th><th style="width:25%;">Đơn vị thực hiện</th><th style="width:20%;">Thời hạn</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="text-align:center;">1</td><td>&nbsp;</td><td>&nbsp;</td><td style="text-align:center;">&nbsp;</td></tr>
+              <tr><td style="text-align:center;">2</td><td>&nbsp;</td><td>&nbsp;</td><td style="text-align:center;">&nbsp;</td></tr>
+            </tbody>
+          </table>
+        `);
+        showToast('Đã chèn bảng 4 cột chuẩn.', 'success');
+      });
+
+      // Snippets
+      document.querySelectorAll('.snippet-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.snippet;
+          if (type === 'kinhgui') {
+            insertHtmlAtCursor(`<p class="no-indent" style="text-align:center;">Kính gửi: [Tên cơ quan, đơn vị nhận].</p>`);
+          } else if (type === 'cancu') {
+            insertHtmlAtCursor(`<p class="doc-basis">Căn cứ ...;</p><p class="doc-basis">Theo đề nghị của ...</p>`);
+          } else if (type === 'table') {
+            insertHtmlAtCursor(`<table><thead><tr><th style="width:10%;">TT</th><th style="width:42%;">Nội dung</th><th style="width:26%;">Người phụ trách</th><th style="width:22%;">Thời hạn</th></tr></thead><tbody><tr><td style="text-align:center;">1</td><td>&nbsp;</td><td>&nbsp;</td><td style="text-align:center;">&nbsp;</td></tr></tbody></table>`);
+          } else if (type === 'trantrong') {
+            insertHtmlAtCursor(`<p>Trân trọng kính trình Giám đốc xem xét, phê duyệt./.</p>`);
+          } else if (type === 'dieukhoan') {
+            insertHtmlAtCursor(`<p class="doc-heading-center">QUYẾT ĐỊNH:</p><p><strong>Điều 1.</strong> ...</p><p><strong>Điều 2.</strong> ...</p><p><strong>Điều 3.</strong> Quyết định này có hiệu lực kể từ ngày ký. Các bộ phận, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.</p>`);
+          }
+          showToast('Đã chèn đoạn mẫu vào văn bản.', 'success');
+        });
+      });
+
+      $('btnAutoNormalize').addEventListener('click', autoNormalizeBody);
+
+      $('btnToggleCase').addEventListener('click', () => {
+        const sel = window.getSelection();
+        const text = sel ? sel.toString() : '';
+        if (!text) {
+          showToast('Hãy bôi đen đoạn văn cần chuyển HOA/thường.', 'warn');
+          return;
+        }
+        const next = text === text.toUpperCase() ? text.toLowerCase() : text.toUpperCase();
+        document.execCommand('insertText', false, next);
+        persistCurrentState();
+      });
+
+      $('btnCopyPlain').addEventListener('click', () => {
+        const fullText = [
+          $('previewOrgParent').innerText,
+          $('previewOrgName').innerText,
+          $('previewDocNum').innerText,
+          $('previewDatePlace').innerText,
+          $('previewDispatchSubject').style.display !== 'none' ? $('previewDispatchSubject').innerText : '',
+          $('previewTitleBlock').style.display !== 'none' ? $('previewTitleBlock').innerText : '',
+          '',
+          $('docBody').innerText,
+          '',
+          $('previewSignerAuth').innerText,
+          $('previewSignerTitle').innerText,
+          $('previewSignerName').innerText
+        ].filter(x => x !== undefined).join('\n').trim();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(() => {
+            showToast('Đã sao chép toàn bộ nội dung văn bản!', 'success');
+          }).catch(() => fallbackCopy(fullText));
+        } else {
+          fallbackCopy(fullText);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Đã sao chép toàn bộ nội dung văn bản!', 'success');
+        } catch (e) {
+          showToast('Không thể sao chép tự động.', 'warn');
+        }
+        ta.remove();
+      }
+
+      // Zoom
+      $('btnZoomIn').addEventListener('click', () => updateZoom(currentZoom + 0.1));
+      $('btnZoomOut').addEventListener('click', () => updateZoom(currentZoom - 0.1));
+      $('btnZoomFit').addEventListener('click', fitZoom);
+
+      // Header Actions
+      $('btnSaveDraft').addEventListener('click', saveCurrentToDrafts);
+      $('btnExportDoc').addEventListener('click', exportToWord);
+      $('btnPrint').addEventListener('click', () => window.print());
+      $('btnRecheck').addEventListener('click', () => {
+        runComplianceCheck();
+        showToast('Đã rà soát lại thể thức văn bản.');
+      });
+
+      $('btnNewDoc').addEventListener('click', () => {
+        openConfirm('Tạo văn bản mới?', 'Các thay đổi chưa lưu vào danh sách bản nháp sẽ bị thay thế.', () => {
+          currentDraftId = null;
+          applyState({
+            docType: 'cong_van',
+            orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
+            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            docNumber: '',
+            docCode: 'CV-HC',
+            docPlace: 'Thành phố Hồ Chí Minh',
+            docDate: getTodayISO(),
+            docSubject: '',
+            signerAuth: '',
+            signerTitle: 'GIÁM ĐỐC',
+            signerName: 'Nguyễn Văn Ân',
+            recipients: '- Như trên;\n- Lưu: VT, HC-TH.',
+            body: '<p class="no-indent" style="text-align:center;">Kính gửi: ...</p><p>Nhập nội dung văn bản tại đây...</p>'
+          });
+          persistCurrentState();
+          renderDraftsList();
+        });
+      });
+
+      // Backup Export/Import JSON
+      $('btnExportJson').addEventListener('click', () => {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          drafts: loadDraftsList(),
+          current: captureState()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sao_luu_van_ban_${getTodayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Đã xuất file sao lưu JSON.', 'success');
+      });
+
+      $('btnImportJson').addEventListener('click', () => $('importJsonFile').click());
+      $('importJsonFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (Array.isArray(parsed.drafts)) {
+              safeWriteStorage(STORAGE_KEY, parsed.drafts);
+              renderDraftsList();
+            }
+            if (parsed.current) {
+              applyState(parsed.current);
+              persistCurrentState();
+            }
+            showToast('Đã nhập dữ liệu sao lưu thành công!', 'success');
+          } catch (err) {
+            showToast('Tệp JSON không hợp lệ.', 'warn');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Modal buttons
+      $('modalCancel').addEventListener('click', closeConfirm);
+      $('modalOk').addEventListener('click', () => {
+        const fn = pendingModalAction;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      // Initialize App
+      function init() {
+        renderTemplates();
+        renderDraftsList();
+
+        const savedCurrent = safeReadStorage(CURRENT_DRAFT_KEY, null);
+        if (savedCurrent && savedCurrent.body) {
+          applyState(savedCurrent);
+        } else {
+          // Open immediately rich with default Công văn template
+          const initial = {
+            ...TEMPLATES[0].data,
+            docDate: getTodayISO(),
+            standardPreset: 'tt68',
+            marginTop: 20,
+            marginBottom: 20,
+            marginLeft: 30,
+            marginRight: 15,
+            docFontSize: '14',
+            headerFontSize: '13',
+            lineHeight: '1.35',
+            paraSpace: '6',
+            firstIndent: '1.27cm',
+            showContactFooter: false
+          };
+          applyState(initial);
+          persistCurrentState();
+        }
+        setTimeout(fitZoom, 80);
+      }
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1100) $('rightPanel').classList.remove('open');
+        if (window.innerWidth > 820) $('leftPanel').classList.remove('open');
+      });
+
+      init();
+    })();
+  </script>
+
+</body></html>
