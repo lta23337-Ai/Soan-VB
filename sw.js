@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soan-thao-vb-tt68-v2';
+const CACHE_NAME = 'soan-thao-vb-tt68-v6';
 const ASSETS = [
   './',
   './index.html',

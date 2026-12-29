@@ -1042,31 +1042,27 @@
             <div>
               <!-- TOP HEADER: Row-Aligned 2-Column Borderless Standard Table (TT 68/2023/TT-BQP) -->
               <div id="previewStamps" style="margin-bottom: 4pt; text-align: left; display: none;"></div>
-              <table class="doc-header-table" style="table-layout: fixed; border-collapse: collapse; width: 100%;">
+              <table class="doc-header-table" style="table-layout: auto; border-collapse: collapse; width: 100%;">
                 <tbody>
                   <tr>
-                    <td id="previewOrgParent" style="width: 40%; padding: 0 4pt 2pt 0; vertical-align: middle; text-align: center; font-size: var(--org-size); text-transform: uppercase; line-height: 1.2;"></td>
-                    <td style="width: 60%; padding: 0 0 2pt 4pt; vertical-align: middle; text-align: center; font-size: var(--qh-size); font-weight: bold; text-transform: uppercase; line-height: 1.2; white-space: nowrap;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</td>
-                  </tr>
-                  <tr>
-                    <td id="previewOrgName" style="width: 40%; padding: 0 4pt 0 0; vertical-align: top; text-align: center; font-size: var(--org-size); font-weight: bold; text-transform: uppercase; line-height: 1.2;"></td>
-                    <td style="width: 60%; padding: 0 0 0 4pt; vertical-align: top; text-align: center; font-size: var(--tn-size); font-weight: bold; line-height: 1.2; white-space: nowrap;"><span id="previewTieuNguText">Độc lập - Tự do - Hạnh phúc</span></td>
-                  </tr>
-                  <tr>
-                    <td style="width: 40%; padding: 2pt 4pt 0 0; vertical-align: top; text-align: center;">
-                      <div id="previewOrgRule" style="width: 42%; height: 1px; background-color: #000000; margin: 0 auto;"></div>
+                    <td style="padding: 0 3pt 0 0; vertical-align: top; text-align: center;">
+                      <div id="previewOrgParent" style="font-size: var(--org-size); text-transform: uppercase; line-height: 1.25; margin: 0;"></div>
+                      <div id="previewOrgName" style="font-size: var(--org-size); font-weight: bold; text-transform: uppercase; line-height: 1.25; margin: 0;"></div>
+                      <div id="previewOrgRule" style="width: 42%; height: 1px; background-color: #000000; margin: 2pt auto 0 auto;"></div>
                     </td>
-                    <td style="width: 60%; padding: 2pt 0 0 4pt; vertical-align: top; text-align: center;">
-                      <div id="previewTieuNguRule" style="width: 170px; height: 1px; background-color: #000000; margin: 0 auto;"></div>
+                    <td style="padding: 0 0 0 3pt; vertical-align: top; text-align: center;">
+                      <div style="font-size: var(--qh-size); font-weight: bold; text-transform: uppercase; line-height: 1.25; white-space: nowrap; margin: 0;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                      <div style="font-size: var(--tn-size); font-weight: bold; line-height: 1.25; white-space: nowrap; margin: 0;"><span id="previewTieuNguText">Độc lập - Tự do - Hạnh phúc</span></div>
+                      <div id="previewTieuNguRule" style="width: 170px; height: 1px; background-color: #000000; margin: 2pt auto 0 auto;"></div>
                     </td>
                   </tr>
                   <tr>
-                    <td id="previewDocNum" style="width: 40%; padding: 6pt 4pt 0 0; vertical-align: middle; text-align: center; font-size: 13pt; line-height: 1.2;"></td>
-                    <td id="previewDatePlace" style="width: 60%; padding: 6pt 0 0 4pt; vertical-align: middle; text-align: center; font-size: 13pt; font-style: italic; line-height: 1.2; white-space: nowrap;"></td>
+                    <td id="previewDocNum" style="padding: 6pt 3pt 0 0; vertical-align: middle; text-align: center; font-size: 13pt; line-height: 1.2; white-space: nowrap;"></td>
+                    <td id="previewDatePlace" style="padding: 6pt 0 0 3pt; vertical-align: middle; text-align: center; font-size: 13pt; font-style: italic; line-height: 1.2; white-space: nowrap;"></td>
                   </tr>
                   <tr id="previewDispatchRow">
-                    <td id="previewDispatchSubject" style="width: 40%; padding: 6pt 4pt 0 0; vertical-align: top; text-align: center; font-size: 12pt; line-height: 1.25;"></td>
-                    <td style="width: 60%; padding: 0;"></td>
+                    <td id="previewDispatchSubject" style="padding: 6pt 3pt 0 0; vertical-align: top; text-align: center; font-size: 12pt; line-height: 1.25;"></td>
+                    <td style="padding: 0;"></td>
                   </tr>
                 </tbody>
               </table>
@@ -1201,7 +1197,7 @@
           data: {
             docType: 'cong_van',
             orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
-            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            orgName: 'PHÒNG HÀNH CHÍNH',
             docNumber: '05',
             docCode: 'CV-HC',
             docPlace: 'Thành phố Hồ Chí Minh',
@@ -1250,7 +1246,7 @@
           data: {
             docType: 'to_trinh',
             orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
-            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            orgName: 'PHÒNG HÀNH CHÍNH',
             docNumber: '08',
             docCode: 'TTr-HC',
             docPlace: 'Thành phố Hồ Chí Minh',
@@ -1309,7 +1305,7 @@
           data: {
             docType: 'bao_cao',
             orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
-            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            orgName: 'PHÒNG HÀNH CHÍNH',
             docNumber: '15',
             docCode: 'BC-TH',
             docPlace: 'Thành phố Hồ Chí Minh',
@@ -1465,8 +1461,6 @@
         } else {
           $('a4Sheet').classList.remove('landscape');
         }
-
-        
         // Lock right underline width exactly to "Độc lập - Tự do - Hạnh phúc" text width
         const tnTextEl = $('previewTieuNguText');
         const tnRuleEl = $('previewTieuNguRule');
@@ -1498,8 +1492,7 @@
         const orgParent = ($('orgParent').value || '').trim();
         const orgName = ($('orgName').value || '').trim();
         $('previewOrgParent').textContent = orgParent;
-        $('previewOrgParent').style.visibility = orgParent ? 'visible' : 'hidden';
-        $('previewOrgParent').style.display = 'table-cell';
+        $('previewOrgParent').style.display = orgParent ? 'block' : 'none';
         $('previewOrgName').textContent = orgName || 'TÊN CƠ QUAN BAN HÀNH';
 
         // Doc number & code
@@ -1566,8 +1559,6 @@
         } else {
           $('previewContactFooter').style.display = 'none';
         }
-
-        
         // Lock right underline width exactly to "Độc lập - Tự do - Hạnh phúc" text width
         const tnTextEl = $('previewTieuNguText');
         const tnRuleEl = $('previewTieuNguRule');
@@ -2096,18 +2087,18 @@
           <div class="Section1">
             <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:10pt;">
                             <tr>
-                <td style="width:40%; vertical-align:baseline; text-align:center; border:none; padding:0 4pt 1pt 0;">
-                  <div style="font-size:${qhSize}pt; text-transform:uppercase; line-height:1.15;">${orgParent || '&nbsp;'}</div>
+                <td style="width:40%; vertical-align:baseline; text-align:center; border:none; padding:0 2pt 1pt 0;">
+                  <div style="font-size:${qhSize}pt; text-transform:uppercase; line-height:1.15; white-space:nowrap;">${orgParent || '&nbsp;'}</div>
                 </td>
-                <td style="width:60%; vertical-align:baseline; text-align:center; border:none; padding:0 0 1pt 4pt;">
+                <td style="width:60%; vertical-align:baseline; text-align:center; border:none; padding:0 0 1pt 2pt;">
                   <div style="font-size:${qhSize}pt; font-weight:bold; text-transform:uppercase; line-height:1.15;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
                 </td>
               </tr>
               <tr>
-                <td style="width:40%; vertical-align:baseline; text-align:center; border:none; padding:0 4pt 0 0;">
-                  <div style="font-size:${qhSize}pt; font-weight:bold; text-transform:uppercase; line-height:1.15;">${orgName}</div>
+                <td style="width:40%; vertical-align:baseline; text-align:center; border:none; padding:0 2pt 0 0;">
+                  <div style="font-size:${qhSize}pt; font-weight:bold; text-transform:uppercase; line-height:1.15; white-space:nowrap;">${orgName}</div>
                 </td>
-                <td style="width:60%; vertical-align:baseline; text-align:center; border:none; padding:0 0 0 4pt;">
+                <td style="width:60%; vertical-align:baseline; text-align:center; border:none; padding:0 0 0 2pt;">
                   <div style="font-size:${tnSize}pt; font-weight:bold; line-height:1.15;">Độc lập - Tự do - Hạnh phúc</div>
                 </td>
               </tr>
@@ -2120,11 +2111,11 @@
                 </td>
               </tr>
               <tr>
-                <td style="width:40%; vertical-align:baseline; text-align:center; border:none; padding:6pt 4pt 0 0;">
+                <td style="width:40%; vertical-align:baseline; text-align:center; border:none; padding:6pt 2pt 0 0;">
                   <div style="font-size:13pt; line-height:1.2;">Số: ${numFormatted}/${code}</div>
                   ${dispatchSub}
                 </td>
-                <td style="width:60%; vertical-align:baseline; text-align:center; border:none; padding:6pt 0 0 4pt;">
+                <td style="width:60%; vertical-align:baseline; text-align:center; border:none; padding:6pt 0 0 2pt;">
                   <div style="font-size:13pt; font-style:italic; line-height:1.2;">${place}, ${dateStr}</div>
                 </td>
               </tr>
@@ -2466,7 +2457,7 @@
           applyState({
             docType: 'cong_van',
             orgParent: 'VĂN PHÒNG ĐIỀU HÀNH',
-            orgName: 'PHÒNG HÀNH CHÍNH - TỔNG HỢP',
+            orgName: 'PHÒNG HÀNH CHÍNH',
             docNumber: '',
             docCode: 'CV-HC',
             docPlace: 'Thành phố Hồ Chí Minh',
